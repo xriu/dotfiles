@@ -8,6 +8,7 @@
             "aws * get*",
             "aws * ls*",
             "aws * cp*",
+            "aws * assume-role*",
             "aws * update-microvm-image*",
             "aws --version"
         ],
