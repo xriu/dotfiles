@@ -43,6 +43,9 @@ test("panel workers use different models with the same instructions and tools", 
 	expect(gemini.settings.tools).toEqual(deepseek.settings.tools);
 	expect(terra.settings.tools.allow).toContain("edit");
 	expect(terra.settings.tools.allow).toContain("write");
+	expect(terra.settings.tools.allow).toContain("ffgrep");
+	expect(terra.settings.tools.allow).toContain("fffind");
+	expect(terra.settings.tools.allow).toContain("codemode");
 	expect(terra.settings.tools.allow).not.toContain("agent_spawn");
 	expect(terra.settings.tools.block ?? []).not.toContain("edit");
 	expect(terra.settings.tools.block ?? []).not.toContain("write");
@@ -89,11 +92,20 @@ test("role policies allow coordination and restrict researcher tools", () => {
 	const architect = override("architect");
 	const researcher = override("researcher");
 	expect(settings.toolFiltering).toBe("allowed");
+	expect(settings.subagentExtensions).toContain(
+		"$PI_CODING_AGENT_DIR/git/github.com/xriu/pi-extensions/extensions/pi/command-gate/src/index.ts",
+	);
 	expect(architect.tools.allow).toContain("agent_spawn");
 	expect(architect.tools.allow).toContain("agent_wait");
+	expect(architect.tools.allow).toContain("ffgrep");
+	expect(architect.tools.allow).toContain("fffind");
+	expect(architect.tools.allow).toContain("codemode");
 	expect(architect.tools.block ?? []).not.toContain("agent_spawn");
 	expect(architect.tools.block ?? []).not.toContain("agent_wait");
 	expect(researcher.tools.allow).toContain("read");
+	expect(researcher.tools.allow).toContain("ffgrep");
+	expect(researcher.tools.allow).toContain("fffind");
+	expect(researcher.tools.allow).toContain("codemode");
 	expect(researcher.tools.allow).not.toContain("edit");
 	expect(researcher.tools.allow).not.toContain("write");
 	expect(researcher.tools.allow).not.toContain("agent_spawn");

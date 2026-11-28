@@ -8,6 +8,8 @@ tools:
     - grep
     - find
     - ls
+    - ffgrep
+    - fffind
     - agent_types
     - agent_spawn
     - agent_wait

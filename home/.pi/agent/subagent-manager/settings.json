@@ -1,3 +1,6 @@
 {
-    "toolFiltering": "allowed"
+	"toolFiltering": "allowed",
+	"subagentExtensions": [
+		"$PI_CODING_AGENT_DIR/git/github.com/xriu/pi-extensions/extensions/pi/command-gate/src/index.ts"
+	]
 }

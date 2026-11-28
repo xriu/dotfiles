@@ -14,6 +14,9 @@ tools:
     - grep
     - find
     - ls
+    - ffgrep
+    - fffind
+    - codemode
     - agent_update
     - agent_pause
 ---

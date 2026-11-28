@@ -8,6 +8,8 @@ tools:
     - grep
     - find
     - ls
+    - ffgrep
+    - fffind
     - agent_update
     - agent_pause
     - web_search
