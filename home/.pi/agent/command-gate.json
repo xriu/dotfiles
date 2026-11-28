@@ -8,7 +8,7 @@
             "aws * get*",
             "aws * ls*",
             "aws * cp*",
-            "aws * update-microvms-image*",
+            "aws * update-microvm-image*",
             "aws --version"
         ],
         "deny": [
