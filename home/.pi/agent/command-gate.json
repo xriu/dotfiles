@@ -7,6 +7,7 @@
             "aws * list*",
             "aws * get*",
             "aws * filter*",
+            "aws * tail*",
             "aws * ls*",
             "aws * cp*",
             "aws * assume-role*",
