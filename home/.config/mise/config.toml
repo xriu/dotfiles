@@ -1,8 +1,16 @@
 [tools]
-"github:huacnlee/brewman" = "latest"
-"github:huacnlee/disktree" = "latest"
-node = "lts"
+"cargo:cargo-bundle"       = "latest"  # build macOS .app bundles
+"cargo:cargo-llvm-cov"     = "latest"  # code coverage
+"cargo:cargo-machete"      = "latest"  # find unused dependencies
+"cargo:cargo-watch"        = "latest"  # rerun cargo on file changes
+"cargo:deslop-please"      = "latest"  # deep-module linter
+"cargo:rustfilt"           = "latest"  # demangle Rust symbols
+"github:huacnlee/brewman"  = "latest"  # Homebrew manager app
+"github:huacnlee/disktree" = "latest"  # disk usage viewer
+cargo-binstall             = "latest"  # prebuilt binaries for cargo tools
+node                       = "lts"     # Node.js
+rust                       = "stable"  # Rust toolchain
 
 [settings]
-idiomatic_version_file_enable_tools = ["node", "pnpm"]
+idiomatic_version_file_enable_tools = ["node", "pnpm", "rust"]
 idiomatic_version_file_disable_files = ["node:package.json"]
