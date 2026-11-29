@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # How
 
-**Pi:** Before spawning, read the Pi role mapping in `../poteto-mode/SKILL.md` under Harness. It overrides this skill's type, model, and `readonly` instructions. The researcher has bash, so specify read-only work in each brief; the tool policy is not a sandbox.
-
 Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
