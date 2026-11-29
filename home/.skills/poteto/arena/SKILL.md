@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Arena
 
-**Pi:** Before spawning, read the Pi panel instructions in `../poteto-mode/SKILL.md` under Harness. They override this skill's model, seat, isolation, and judge instructions.
-
 Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
 
 ## Phase A: Frame
