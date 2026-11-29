@@ -1,11 +1,13 @@
-thinkingLevel: max
+thinkingLevel: medium
 models:
-  - openrouter/~deepseek/deepseek-flash-latest
+  - openrouter/google/gemini-4-neon
 tools:
   allow:
     - read
     - bash
     - ls
+    - ffgrep
+    - fffind
     - agent_types
     - agent_spawn
     - agent_wait

@@ -8,7 +8,11 @@ readonly DOTFILES="$HOME/dotfiles"
 "$DOTFILES/scripts/link-agents.sh" skills config
 
 # The subagent manager rejects symlinks, so roles and settings are copied.
-mkdir -p ~/.pi/agent/subagent-manager/agents
-cp -R "$DOTFILES/home/.pi/agent/subagent-manager/agents/." ~/.pi/agent/subagent-manager/agents/
-cp "$DOTFILES/home/.pi/agent/subagent-manager/settings.json" ~/.pi/agent/subagent-manager/settings.json
+readonly SUBAGENT_SRC="$DOTFILES/home/.pi/agent/subagent-manager"
+readonly SUBAGENT_DST="$HOME/.pi/agent/subagent-manager"
+test -d "$SUBAGENT_SRC/agents"
+rm -rf "$SUBAGENT_DST/agents"
+mkdir -p "$SUBAGENT_DST/agents"
+cp -R "$SUBAGENT_SRC/agents/." "$SUBAGENT_DST/agents/"
+cp "$SUBAGENT_SRC/settings.json" "$SUBAGENT_DST/settings.json"
 printf 'Copied pi subagent roles and settings\n'

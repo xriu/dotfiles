@@ -8,6 +8,22 @@ cd ~/dotfiles
 ./setup.sh
 ```
 
+## Mise
+
+`./setup.sh` links `home/.config/mise/config.toml` to `~/.config/mise/config.toml` and runs `mise install`.
+
+Rust tools need Rust and cargo-binstall, so that mise can use prebuilt binaries and does not compile:
+
+```
+mise use -g rust cargo-binstall
+```
+
+A Rust tool from crates.io, for example:
+
+```
+mise use -g cargo:deslop-please
+```
+
 ## Jenv
 
 ```

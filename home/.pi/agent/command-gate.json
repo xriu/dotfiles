@@ -6,9 +6,13 @@
             "aws * describe*",
             "aws * list*",
             "aws * get*",
+            "aws * filter*",
+            "aws * tail*",
+            "aws * lookup-*",
             "aws * ls*",
             "aws * cp*",
-            "aws * update-microvms-image*",
+            "aws * assume-role*",
+            "aws * update-microvm-image*",
             "aws --version"
         ],
         "deny": [

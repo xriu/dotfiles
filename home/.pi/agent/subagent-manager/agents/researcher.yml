@@ -6,9 +6,12 @@ tools:
     - read
     - bash
     - ls
+    - ffgrep
+    - fffind
     - agent_update
     - agent_pause
     - web_search
     - fetch_content
     - get_search_content
     - source_check
+    - codemode
