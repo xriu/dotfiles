@@ -2,7 +2,7 @@
 name: code-clean
 description: >-
   Polish your own diff by hand with KISS/DRY and local style — the pre-handoff
-  pass, not a test run and not a subagent sweep. Use for /clean, "clean it up",
+  pass, not a test run and not a subagent sweep. Use for /code-clean, "clean it up",
   "tidy this", and automatically before creating, updating, or automerging a PR
   or moving to the next one.
 disable-model-invocation: true
@@ -28,11 +28,11 @@ each time.
 2. Extend existing helpers — don't parallel-implement.
 3. Match neighboring style (names, imports, file layout, comment density).
 4. Prefer the small sharp version over ceremony.
-5. UI work: only after they like the UI (`ui-only`). Use `ui-system` for
-   primitives.
+5. UI work: clean up only after the user likes the UI. Reuse the project's
+   existing UI primitives.
 6. On the PR: title/body describe the change as a whole (a short intro), not a
-   changelog of steps. Split into topical commits (`pr-update`), run
-   `no-tropes` on the text, and link the PR.
+   changelog of steps. Split into topical commits (`pr-update`), run `unslop`
+   on the text, and link the PR.
 
 ## Don't
 
