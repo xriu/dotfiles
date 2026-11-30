@@ -12,6 +12,7 @@
             "aws * ls*",
             "aws * cp*",
             "aws * assume-role*",
+            "aws * start-query*",
             "aws * update-microvm-image*",
             "aws --version"
         ],
@@ -35,3 +36,4 @@
         ]
     }
 }
+    
