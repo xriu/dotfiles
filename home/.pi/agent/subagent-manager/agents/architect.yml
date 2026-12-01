@@ -1,6 +1,7 @@
-thinkingLevel: medium
+thinkingLevel: high
 models:
-  - openrouter/google/gemini-4-neon
+  - openrouter/~google/gemini-neon-latest
+  - openrouter/~anthropic/claude-opus-latest
 tools:
   allow:
     - read

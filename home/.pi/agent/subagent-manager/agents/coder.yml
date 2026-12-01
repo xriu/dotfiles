@@ -1,3 +1,4 @@
 thinkingLevel: max
 models:
   - openrouter/~deepseek/deepseek-flash-latest
+  - openrouter/~anthropic/claude-haiku-latest
