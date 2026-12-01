@@ -13,7 +13,7 @@ One idea holds this skill together: the **seat**. A seat is one worker session t
 ## Start
 
 1. **State the done predicate.** One sentence: what is true when the job is finished, and the check that shows it (a command, a diff, a rendered screen). Confirm it with the user only when it is genuinely ambiguous.
-2. **Set the worker model.** Call `agent_types`. Every seat runs `claude-sonnet-5.5`. When no type has that model, add it to the type you will use: set `models: [openrouter/anthropic/claude-sonnet-5.5]` in `~/.pi/agent/subagent-manager/agents/coder.yml`, then call `agent_types` again to confirm. One type, one model, done once.
+2. **Set the worker model.** Call `agent_types`. Every seat runs `claude-sonnet-5.5`. When no type has that model, add it to the type you will use: set `models: [openrouter/~anthropic/claude-sonnet-latest]` in `~/.pi/agent/subagent-manager/agents/coder.yml`, then call `agent_types` again to confirm. One type, one model, done once.
 3. **Plan into the checklist.** `checklist_create` with one task per unit a single worker can finish and you can check. Put `dependsOn` between tasks that touch the same files, so two seats never write the same file at the same time. The checklist is the plan, and the user watches it.
 4. **Mark the first ready task ongoing.**
 

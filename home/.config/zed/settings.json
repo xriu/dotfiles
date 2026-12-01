@@ -32,8 +32,8 @@
     "enabled": true,
     "favorite_models": [
       {
-        "provider": "opencode",
-        "model": "go/deepseek-v4.1-flash",
+        "provider": "opencode-go",
+        "model": "deepseek-v4.1-flash",
         "enable_thinking": true,
         "effort": "xhigh",
       },
