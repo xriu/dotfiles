@@ -1,3 +1,4 @@
-thinkingLevel: max
+thinkingLevel: medium
 models:
-  - openrouter/~deepseek/deepseek-flash-latest
+  - openrouter/~google/gemini-carbon-latest
+  - openrouter/~anthropic/claude-opus-latest
