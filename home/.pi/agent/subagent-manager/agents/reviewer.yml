@@ -2,3 +2,13 @@ thinkingLevel: high
 models:
   - openrouter/~anthropic/claude-sonnet-latest
   - openrouter/~google/gemini-neon-latest
+tools:
+  allow:
+    - read
+    - bash
+    - ls
+    - ffgrep
+    - fffind
+    - agent_update
+    - agent_pause
+    - codemode
