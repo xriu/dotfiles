@@ -2,3 +2,15 @@ thinkingLevel: low
 models:
   - openrouter/~deepseek/deepseek-flash-latest
   - openrouter/~openai/gpt-luna-latest
+tools:
+  allow:
+    - read
+    - bash
+    - edit
+    - write
+    - ls
+    - ffgrep
+    - fffind
+    - agent_update
+    - agent_pause
+    - codemode

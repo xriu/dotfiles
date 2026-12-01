@@ -2,3 +2,13 @@ thinkingLevel: medium
 models:
   - openrouter/~google/gemini-carbon-latest
   - openrouter/~anthropic/claude-opus-latest
+tools:
+  allow:
+    - read
+    - edit
+    - write
+    - ls
+    - ffgrep
+    - fffind
+    - agent_update
+    - agent_pause

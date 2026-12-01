@@ -2,3 +2,15 @@ thinkingLevel: max
 models:
   - openrouter/~deepseek/deepseek-flash-latest
   - openrouter/~anthropic/claude-haiku-latest
+tools:
+  allow:
+    - read
+    - bash
+    - edit
+    - write
+    - ls
+    - ffgrep
+    - fffind
+    - agent_update
+    - agent_pause
+    - codemode
