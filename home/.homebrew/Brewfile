@@ -74,6 +74,7 @@ brew "jenv" # Manage your Java environment
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "lazydocker" # A tool for managing docker containers with a simple, intuitive interface
 brew "lazygit" # Simple terminal UI for git commands
+brew "libracoder/kiri/kiri-forge" # Container image builder for Dockerfiles with no daemon
 brew "luajit" # Just-In-Time Compiler (JIT) for the Lua programming language
 brew "mas" # Mac App Store command-line interface
 brew "maven" # Java-based project management
