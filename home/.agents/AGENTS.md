@@ -27,7 +27,7 @@ Listed in decision order: exist, find, start, structure, remove.
 - **Walking skeleton.** First complete the smallest version that runs end to end. Then add features in layers on that stable base.
 - **Lasting design.** When multiple solutions meet the requirement, select the solution that best supports expected changes in requirements, domain documents, or ADRs.
 - **Information hiding.** Hide implementation complexity behind small public interfaces. Separate concerns that change for different reasons.
-- **File size.** Keep source files at 500 lines or fewer. When a file reaches the limit, split it by responsibility before adding more code. Exclude generated and vendor files.
+- **File size.** Keep source files at 500 lines or fewer. When a file reaches the limit, split it by responsibility before adding more code. Exclude generated and vendor files. A test file is exempt: one suite stays in one file, however long. Then a case is found by its suite and by its own name.
 - **Removal.** When you replace deprecated code, delete its paths, compatibility layers, fallbacks, and migration mechanisms in the same change.
 
 ### Testing and quality
