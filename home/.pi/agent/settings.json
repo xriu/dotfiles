@@ -1,7 +1,7 @@
 {
     "lastChangelogVersion": "1.7.0",
     "defaultProvider": "openrouter",
-    "defaultModel": "~deepseek/deepseek-flash-latest",
+    "defaultModel": "~google/gemini-neon-latest",
     "enabledModels": ["openrouter/**", "opencode-go/**"],
     "defaultProjectTrust": "always",
     "defaultThinkingLevel": "max",
