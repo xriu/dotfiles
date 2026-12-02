@@ -88,7 +88,7 @@ link_config() {
     done
 
     # Claude Code. Runtime state (credentials, history, skills) stays local.
-    for name in settings.json status-line.sh; do
+    for name in settings.json status-line.sh rules/AGENTS.md; do
         link "$HOME_SRC/.claude/$name" "$HOME/.claude/$name"
     done
 }
