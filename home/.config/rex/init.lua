@@ -14,3 +14,7 @@ rex.bind("cmd+shift+s", "sandbox_panel")
 -- rex-worktrees: switch to or create git worktree tabs with wt
 dofile(home .. "/Personal/rex-plugins/extensions/worktrees/rex-worktrees.lua")
 rex.bind("cmd+shift+b", "worktree_switch")
+
+-- rex-jira: Jira assigned issues panel
+dofile(home .. "/Personal/rex-plugins/extensions/jira/rex-jira.lua")
+rex.bind("cmd+shift+j", "jira_panel")
