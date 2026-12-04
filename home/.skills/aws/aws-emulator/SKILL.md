@@ -12,6 +12,7 @@ description: >-
   including what it supports or whether an app works on it, and not for deploying
   to real AWS or production use.
 version: 2
+disable-model-invocation: true
 ---
 
 # AWS Emulator
