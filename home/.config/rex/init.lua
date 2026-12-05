@@ -18,3 +18,6 @@ rex.bind("cmd+shift+b", "worktree_switch")
 -- rex-jira: Jira assigned issues panel
 dofile(home .. "/Personal/rex-plugins/extensions/jira/rex-jira.lua")
 rex.bind("cmd+shift+j", "jira_panel")
+
+-- rex-factory: pause or resume a repo's factory work from the command palette
+dofile("/Users/xavier.riu/Personal/rex-plugins/extensions/factory/rex-factory.lua")
