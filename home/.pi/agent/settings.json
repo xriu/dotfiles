@@ -29,7 +29,6 @@
         },
         "npm:@dietrichgebert/ponytail",
         "npm:@ff-labs/pi-fff",
-        "npm:pi-powerline-footer",
         "npm:pi-checklist",
         "npm:pi-clarify",
         "npm:pi-context-view",
@@ -48,31 +47,7 @@
     "httpIdleTimeoutMs": 120000,
     "theme": "dark",
     "treeFilterMode": "no-tools",
-    "powerline": {
-        "welcome": false,
-        "fixedEditor": false,
-        "customItems": [
-            {
-                "id": "poteto",
-                "statusKey": "poteto",
-                "position": "secondary",
-                "color": "accent"
-            }
-        ],
-        "layout": {
-            "left": [
-                "model",
-                "thinking",
-                "shell_mode",
-                "path",
-                "context_pct",
-                "cost"
-            ],
-            "secondary": ["git", "custom:poteto"]
-        }
-    },
     "extensionChangelogVersions": {
-        "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
         "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
         "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.0"
     },
