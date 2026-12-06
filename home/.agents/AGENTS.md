@@ -35,8 +35,6 @@ Listed in decision order: exist, find, start, structure, remove.
 - **E2E reproduction.** When doing bug fixes, always start by reproducing the bug in an E2E setting as closely aligned with how an end user would experience it as possible. This makes sure you find the real problem so your fix will actually solve it.
 - **Pixel perfection.** When end-to-end testing a product, be picky about the UI. If something clearly looks off, even if not directly related to your current work, get it fixed along the way.
 - **Broken windows.** Apply that same standard to lint, test failures, and test flakiness. If you see one, even if not caused by your current work, get it fixed.
-- **Foreground test runs.** Run tests in the foreground and pass `timeout` to `bash`. Never send a test run to the background with `&`, and never poll one with `sleep`. One session spent 74.6 minutes of `sleep` across three threads, and six of those sleeps outlived runs that had already finished or failed.
-- **One verifier per milestone.** A spawned `coder` runs `npm run format`, then `typecheck`, `lint`, and `test:<folder>`. `/root` runs `npm run check` once per milestone, and again after a fix changes the tree. The `coder` never runs the repo-wide gate. Neither side repeats a gate or a full test pass that the other already reported on the same tree, whatever the script name. `npm run format` runs before any check, so a format failure costs one edit and not one full run. A repo without npm scripts uses its equivalent commands.
 
 ## Pi harness (`poteto-mode` and `pstack`)
 
@@ -53,6 +51,11 @@ Mandatory delegation in `poteto-mode` playbooks overrides `pi-subagent` Opportun
 - **Todolist tool** -> `pi-checklist` (`checklist_create`, `checklist_update`, `checklist_read`).
 - **Skill commands** -> invoke `/name` as `/skill:name`.
 - **Active transcript** -> `$PI_SESSION_FILE` (prior workspace sessions: `~/.pi/agent/sessions/--<slug>--/*.jsonl`).
+
+### Testing and quality
+
+- **Foreground test runs.** Run tests in the foreground and pass `timeout` to `bash`. Never send a test run to the background with `&`, and never poll one with `sleep`. One session spent 74.6 minutes of `sleep` across three threads, and six of those sleeps outlived runs that had already finished or failed.
+- **One verifier per milestone.** A spawned `coder` runs `npm run format`, then `typecheck`, `lint`, and `test:<folder>`. `/root` runs `npm run check` once per milestone, and again after a fix changes the tree. The `coder` never runs the repo-wide gate. Neither side repeats a gate or a full test pass that the other already reported on the same tree, whatever the script name. `npm run format` runs before any check, so a format failure costs one edit and not one full run. A repo without npm scripts uses its equivalent commands.
 
 ### Roles and models
 
