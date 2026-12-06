@@ -35,18 +35,20 @@ Listed in decision order: exist, find, start, structure, remove.
 - **E2E reproduction.** When doing bug fixes, always start by reproducing the bug in an E2E setting as closely aligned with how an end user would experience it as possible. This makes sure you find the real problem so your fix will actually solve it.
 - **Pixel perfection.** When end-to-end testing a product, be picky about the UI. If something clearly looks off, even if not directly related to your current work, get it fixed along the way.
 - **Broken windows.** Apply that same standard to lint, test failures, and test flakiness. If you see one, even if not caused by your current work, get it fixed.
+- **Foreground test runs.** Run tests in the foreground and pass `timeout` to `bash`. Never send a test run to the background with `&`, and never poll one with `sleep`. One session spent 74.6 minutes of `sleep` across three threads, and six of those sleeps outlived runs that had already finished or failed.
+- **One verifier per milestone.** A spawned `coder` runs `npm run format`, then `typecheck`, `lint`, and `test:<folder>`. `/root` runs `npm run check` once per milestone, and again after a fix changes the tree. The `coder` never runs the repo-wide gate. Neither side repeats a gate or a full test pass that the other already reported on the same tree, whatever the script name. `npm run format` runs before any check, so a format failure costs one edit and not one full run. A repo without npm scripts uses its equivalent commands.
 
 ## Pi harness (`poteto-mode` and `pstack`)
 
 When running `poteto-mode`, its playbooks, or routed `pstack` skills (`arena`, `swarm`, `interrogate`, `how`, `no-comments`, `figure-it-out`) inside Pi, use `pi-subagent-manager` and override Cursor-specific `Task`, `model`, and `pstack-models.md` instructions with these rules.
 
-Mandatory delegation in `poteto-mode` playbooks overrides `pi-subagent` Opportunistic mode. Spawn the mapped role (such as `coder`) even for small or single-file tasks, and ignore the "Pi without an extension" fallback in `SKILL.md`.
+Mandatory delegation in `poteto-mode` playbooks overrides `pi-subagent` Opportunistic mode. Spawn the mapped role (such as `coder`) even for small or single-file tasks, and ignore the "Pi without an extension" fallback in `SKILL.md`. The one exception is a fix or conflict resolution whose every line is already named: `/root` edits that directly, because a `coder` spawn for a named diff adds a handoff and no judgement. Keep the fresh `reviewer` and `researcher` spawns.
 
 ### Tool mapping
 
 - **`Task`** -> `agent_spawn` (with `agent_wait`, `agent_steer`, `agent_output`, `agent_status`, `agent_stop`). Drop unsupported params (`model`, `effort`, `readonly`, `environment`).
 - **`run_in_background: true`** -> `wait: false`. Spawn all independent siblings first, then call `agent_wait` (or end the turn for long background work).
-- **Fresh subagent (default)** -> independent root path `"/<task-name>"`. Use `"/root/<task-name>"` only to fork the parent conversation.
+- **Fresh subagent (default)** -> independent root path `"/<task-name>"`. A `"/root/<task-name>"` fork copies `/root`'s history, habits, and pending `agent_spawn` call, so the child can wake up believing it is `/root` and wait on itself. Use `"/root/<task-name>"` only to fork the parent conversation on purpose.
 - **Resume a subagent** -> `agent_steer({ path, message })`.
 - **Todolist tool** -> `pi-checklist` (`checklist_create`, `checklist_update`, `checklist_read`).
 - **Skill commands** -> invoke `/name` as `/skill:name`.
