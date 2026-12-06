@@ -6,6 +6,8 @@ rex.set("resume.trust.pi_plain", { command = { "pi", "--session", rex.match.uuid
 -- rex-github: the PR and issue panel (https://github.com/luongnv89/rex-extensions/tree/main/github)
 dofile(home .. "/Personal/rex-plugins/extensions/github/rex-github.lua")
 rex.bind("cmd+shift+g", "github_panel")
+-- rex-github-always: a panel in every new tab of a checkout
+dofile(home .. "/Personal/rex-plugins/extensions/github/rex-github-always.lua")
 
 -- rex-sandbox: the sandbox VM panel
 dofile(home .. "/Personal/rex-plugins/extensions/sandbox/rex-sandbox.lua")
