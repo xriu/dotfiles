@@ -19,8 +19,9 @@ rex.bind("cmd+shift+b", "worktree_switch")
 dofile(home .. "/Personal/rex-plugins/extensions/jira/rex-jira.lua")
 rex.bind("cmd+shift+j", "jira_panel")
 
--- rex-factory: pause or resume a repo's factory work from the command palette
+-- rex-factory: the factory control tower, in a side pane of Rex
 dofile(home .. "/Personal/rex-plugins/extensions/factory/rex-factory.lua")
+rex.bind("cmd+shift+f", "factory_panel")
 
 -- rex-annotate: annotate terminal output and send notes to an agent
 dofile(home .. "/Personal/rex-plugins/extensions/annotate/rex-annotate.lua")
