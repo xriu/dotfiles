@@ -40,6 +40,8 @@ Listed in decision order: exist, find, start, structure, remove.
 
 When running `poteto-mode`, its playbooks, or routed `pstack` skills (`arena`, `swarm`, `interrogate`, `how`, `no-comments`, `figure-it-out`) inside Pi, use `pi-subagent-manager` and override Cursor-specific `Task`, `model`, and `pstack-models.md` instructions with these rules.
 
+Mandatory delegation in `poteto-mode` playbooks overrides `pi-subagent` Opportunistic mode. Spawn the mapped role (such as `coder`) even for small or single-file tasks, and ignore the "Pi without an extension" fallback in `SKILL.md`.
+
 ### Tool mapping
 
 - **`Task`** -> `agent_spawn` (with `agent_wait`, `agent_steer`, `agent_output`, `agent_status`, `agent_stop`). Drop unsupported params (`model`, `effort`, `readonly`, `environment`).
