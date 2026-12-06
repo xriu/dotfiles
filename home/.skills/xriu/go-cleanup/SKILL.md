@@ -1,5 +1,5 @@
 ---
-name: go-clean-up
+name: go-cleanup
 description: Delete current branch / worktree
 disable-model-invocation: true
 ---
