@@ -1,5 +1,5 @@
 ---
-name: all
+name: go-all
 description: Yes, all recommendations
 disable-model-invocation: true
 ---
