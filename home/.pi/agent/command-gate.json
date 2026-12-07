@@ -1,6 +1,10 @@
 {
-    "default": { "enabled": true },
-    "jev": { "enabled": false },
+    "default": {
+        "enabled": true
+    },
+    "jev": {
+        "enabled": false
+    },
     "permissions": {
         "allow": [
             "aws * describe*",
@@ -14,7 +18,11 @@
             "aws * assume-role*",
             "aws * start-query*",
             "aws * update-microvm-image*",
-            "aws --version"
+            "aws --version",
+            "aws * run-microvm*",
+            "aws * create-microvm-auth-token*",
+            "aws * terminate-microvm*",
+            "aws * create-microvm-image*"
         ],
         "deny": [
             "aws",
@@ -36,4 +44,3 @@
         ]
     }
 }
-    
