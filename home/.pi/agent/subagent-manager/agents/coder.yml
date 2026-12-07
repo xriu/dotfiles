@@ -14,4 +14,3 @@ tools:
     - agent_update
     - agent_pause
     - codemode
-    - node_ptc

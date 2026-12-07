@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Usage: link-agents.sh skills|config [skills|config]
-#   skills  publish every skill under home/.skills into ~/.agents/skills and ~/.claude/skills
-#   config  link agent config from home/ into ~/.agents, ~/.pi/agent and ~/.claude
+#   skills  publish every skill under home/.skills into ~/.agents/skills, ~/.claude/skills and ~/.freehand/skills
+#   config  link agent config from home/ into ~/.agents, ~/.pi/agent, ~/.claude and ~/.freehand
 set -euo pipefail
 
 readonly HOME_SRC="$HOME/dotfiles/home"
 readonly SKILLS_SOURCE="$HOME_SRC/.skills"
-readonly SKILLS_DESTS=("$HOME/.agents/skills" "$HOME/.claude/skills")
+readonly SKILLS_DESTS=("$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.freehand/skills")
 readonly BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 # link <source> <destination>: symlink a dotfiles path into $HOME. An existing
@@ -91,6 +91,10 @@ link_config() {
     for name in settings.json status-line.sh rules/AGENTS.md; do
         link "$HOME_SRC/.claude/$name" "$HOME/.claude/$name"
     done
+
+    # Freehand. ~/.freehand/AGENTS.md is its global instructions; credentials, sessions,
+    # snapshots and config.json stay local. Skills arrive through link_skills.
+    link "$HOME_SRC/.agents/AGENTS.md" "$HOME/.freehand/AGENTS.md"
 }
 
 if [[ $# -eq 0 ]]; then
