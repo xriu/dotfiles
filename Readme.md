@@ -24,6 +24,16 @@ A Rust tool from crates.io, for example:
 mise use -g cargo:deslop-please
 ```
 
+## Ponytail
+
+`./setup.sh` links `home/.config/ponytail` to `~/.config/ponytail`. The pi extension `@dietrichgebert/ponytail` reads this file at start:
+
+```json
+{ "quietStartup": true, "defaultMode": "full" }
+```
+
+`quietStartup` stops the start notice. `defaultMode` sets the level for each new session. Use `/ponytail off` for one session, or `/ponytail default off` to change the default.
+
 ## Jenv
 
 ```
