@@ -1,5 +1,6 @@
 thinkingLevel: low
 models:
+  - openrouter/~anthropic/claude-haiku-latest
   - openrouter/~deepseek/deepseek-flash-latest
   - openrouter/~openai/gpt-luna-latest
 tools:
