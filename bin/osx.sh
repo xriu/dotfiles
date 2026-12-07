@@ -17,6 +17,7 @@ function install_osx_packages() {
     mise_setup || return 1
     mac_setup || return 1
     fish_setup || return 1
+    ponytail_setup || return 1
 
     # Cleanup
     brew cleanup
@@ -107,6 +108,17 @@ function mac_setup() {
 
     echo "JENV set java virtual machines"
     jenv add /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+
+}
+
+function ponytail_setup() {
+
+    echo "Ponytail config"
+
+    # The pi extension reads this file, so link the folder and not one file.
+    link_dotfile \
+        "$HOME/dotfiles/home/.config/ponytail" \
+        "$HOME/.config/ponytail" || return 1
 
 }
 
