@@ -22,7 +22,8 @@
             "aws * run-microvm*",
             "aws * create-microvm-auth-token*",
             "aws * terminate-microvm*",
-            "aws * create-microvm-image*"
+            "aws * create-microvm-image*",
+            "aws * create-microvm-shell-auth-token*"
         ],
         "deny": [
             "aws",
