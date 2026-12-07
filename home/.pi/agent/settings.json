@@ -5,7 +5,7 @@
     "enabledModels": ["openrouter/**", "opencode-go/**"],
     "defaultProjectTrust": "always",
     "defaultThinkingLevel": "max",
-    "defaultTools": ["+codemode", "+node_ptc"],
+    "defaultTools": ["+codemode"],
     "hideThinkingBlock": true,
     "quietStartup": true,
     "packages": [
