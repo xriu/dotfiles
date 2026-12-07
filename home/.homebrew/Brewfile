@@ -3,6 +3,7 @@
 # Third-party taps
 tap "anomalyco/tap"
 tap "databricks/tap"
+tap "erkamyaman/tap"
 tap "libracoder/kiri"
 tap "omlahore/tap"
 tap "oven-sh/bun"
@@ -99,6 +100,7 @@ brew "ripgrep" # Fast grep replacement with Rust
 brew "rtk" # CLI proxy to minimize LLM token consumption
 brew "ruff" # Fast Python linter
 brew "rust" # Safe, concurrent, practical language
+brew "erkamyaman/tap/rust-anything" # Port an app to Rust and prove the port behaves the same
 brew "rustscan" # Modern port scanner
 brew "rustup" # Rust toolchain installer
 brew "solargraph" # Ruby language server
