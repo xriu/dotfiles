@@ -9,6 +9,7 @@
 "github:huacnlee/disktree" = "latest"  # disk usage viewer
 cargo-binstall             = "latest"  # prebuilt binaries for cargo tools
 node                       = "lts"     # Node.js
+"pipx:freehand-ai"         = "latest"  # agent harness
 rust                       = "stable"  # Rust toolchain
 
 [settings]
