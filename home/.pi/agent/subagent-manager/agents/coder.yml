@@ -8,4 +8,9 @@ tools:
     - bash
     - edit
     - write
+    - grep
+    - find
+    - ls
+    - agent_update
+    - agent_pause
     - codemode

@@ -2,14 +2,3 @@ thinkingLevel: high
 models:
   - openrouter/~google/gemini-neon-latest
   - openrouter/~anthropic/claude-opus-latest
-tools:
-  allow:
-    - read
-    - bash
-    - agent_types
-    - agent_spawn
-    - agent_wait
-    - agent_status
-    - agent_output
-    - agent_steer
-    - agent_stop

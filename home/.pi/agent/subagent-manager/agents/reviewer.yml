@@ -2,7 +2,3 @@ thinkingLevel: high
 models:
   - openrouter/~openai/gpt-terra-latest
   - openrouter/~anthropic/claude-haiku-latest
-tools:
-  allow:
-    - read
-    - bash
