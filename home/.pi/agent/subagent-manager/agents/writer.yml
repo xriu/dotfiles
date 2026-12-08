@@ -8,7 +8,5 @@ tools:
     - edit
     - write
     - ls
-    - ffgrep
-    - fffind
     - agent_update
     - agent_pause
