@@ -29,7 +29,6 @@
             ]
         },
         "npm:@dietrichgebert/ponytail",
-        "npm:@ff-labs/pi-fff",
         "npm:pi-checklist",
         "npm:pi-clarify",
         "npm:pi-context-view",

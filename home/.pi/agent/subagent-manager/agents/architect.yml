@@ -5,17 +5,17 @@ models:
 tools:
   allow:
     - read
-    - bash
+    - grep
+    - find
     - ls
-    - ffgrep
-    - fffind
+    - bash
+    - agent_update
+    - agent_pause
     - agent_types
     - agent_spawn
     - agent_wait
     - agent_status
-    - agent_update
-    - agent_pause
-    - agent_stop
     - agent_output
     - agent_steer
+    - agent_stop
     - codemode

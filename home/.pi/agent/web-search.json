@@ -1,7 +1,7 @@
 {
     "workflow": "none",
     "fetchRouting": {
-        "providers": ["http", "jina"],
-        "allowRemoteHostedProviders": true
+        "providers": ["http"],
+        "allowRemoteHostedProviders": false
     }
 }

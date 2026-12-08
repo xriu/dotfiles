@@ -8,9 +8,9 @@ tools:
     - bash
     - edit
     - write
+    - grep
+    - find
     - ls
-    - ffgrep
-    - fffind
     - agent_update
     - agent_pause
     - codemode
