@@ -7,6 +7,5 @@ tools:
     - read
     - edit
     - write
-    - ls
     - agent_update
     - agent_pause

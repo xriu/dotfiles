@@ -9,9 +9,6 @@ tools:
     - bash
     - edit
     - write
-    - grep
-    - find
-    - ls
+    - codemode
     - agent_update
     - agent_pause
-    - codemode
