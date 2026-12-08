@@ -13,5 +13,3 @@ tools:
     - agent_output
     - agent_steer
     - agent_stop
-    - agent_update
-    - agent_pause

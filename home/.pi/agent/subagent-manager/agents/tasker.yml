@@ -10,5 +10,3 @@ tools:
     - edit
     - write
     - codemode
-    - agent_update
-    - agent_pause

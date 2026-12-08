@@ -11,5 +11,3 @@ tools:
     - get_search_content
     - source_check
     - codemode
-    - agent_update
-    - agent_pause

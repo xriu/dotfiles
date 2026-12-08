@@ -6,5 +6,3 @@ tools:
   allow:
     - read
     - bash
-    - agent_update
-    - agent_pause

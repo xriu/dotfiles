@@ -7,5 +7,3 @@ tools:
     - read
     - edit
     - write
-    - agent_update
-    - agent_pause
