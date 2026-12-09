@@ -45,7 +45,7 @@
     "tuiMode": "fullscreen",
     "shellCommandPrefix": "command -v mise >/dev/null && eval \"$(mise hook-env -s bash)\"",
     "httpIdleTimeoutMs": 120000,
-    "theme": "dark",
+    "theme": "dark/light",
     "treeFilterMode": "no-tools",
     "extensionChangelogVersions": {
         "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
