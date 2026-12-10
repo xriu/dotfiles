@@ -1,5 +1,5 @@
 {
-    "lastChangelogVersion": "1.8.0",
+    "lastChangelogVersion": "1.9.0",
     "defaultProvider": "openrouter",
     "defaultModel": "~deepseek/deepseek-flash-latest",
     "enabledModels": ["openrouter/**", "opencode-go/**"],
