@@ -28,7 +28,6 @@
                 "extensions/pi/node-ptc/**"
             ]
         },
-        "npm:@dietrichgebert/ponytail",
         "npm:pi-checklist",
         "npm:pi-clarify",
         "npm:pi-context-view",
@@ -49,7 +48,7 @@
     "treeFilterMode": "no-tools",
     "extensionChangelogVersions": {
         "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-        "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.1"
+        "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
     },
     "notices": {
         "cacheMisses": true,
