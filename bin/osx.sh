@@ -16,6 +16,7 @@ function install_osx_packages() {
     brew_setup || return 1
     mise_setup || return 1
     mac_setup || return 1
+    agents_setup || return 1
     fish_setup || return 1
     ponytail_setup || return 1
 
@@ -67,7 +68,11 @@ function link_dotfile() {
 
     mkdir -p "$(dirname "$dst")"
 
-    if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+    # A link may carry a trailing slash; compare the paths without one.
+    local current
+    current="$(readlink "$dst" || true)"
+
+    if [[ -L "$dst" && "${current%/}" == "${src%/}" ]]; then
         return 0
     elif [[ -e "$dst" || -L "$dst" ]]; then
         # Keep an unmanaged path instead of overwriting it.
@@ -108,6 +113,20 @@ function mac_setup() {
 
     echo "JENV set java virtual machines"
     jenv add /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
+
+}
+
+# Publish the agent skills, so the AGENTS.md pointer to a skill resolves.
+function agents_setup() {
+
+    echo "Agents setup"
+
+    # link-agents.sh publishes into ~/.agents/skills, so ~/.agents must be the
+    # repo link first. Otherwise the published skills make ~/.agents a real
+    # directory, and the link can no longer replace it.
+    link_dotfile "$HOME/dotfiles/home/.agents" "$HOME/.agents" || return 1
+
+    "$HOME/dotfiles/scripts/link-agents.sh" skills
 
 }
 
