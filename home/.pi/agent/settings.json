@@ -40,7 +40,7 @@
         "-extensions/omarchy/extensions/web-fetch.ts"
     ],
     "customHeader": {
-        "skillsMode": true
+        "enabled": true
     },
     "promptSuggester": {
         "thinking": "max"
