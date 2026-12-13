@@ -1,42 +1,41 @@
 # AGENTS.md
 
-## Engineering principles
+## Communication
 
-### Communication
+- **Style.** Always answer in ASD-STE100 Simplified Technical English for user reports, code comments, and commit messages. Format replies for an ADHD reader.
+- **Domain language.** Before naming or editing in a repo, read any `CONTEXT.md`, `CONTEXT-MAP.md`, `GLOSSARY.md`, or `GLOSSARY-MAP.md`, and use its ubiquitous language.
+- **Skip and risk note.** End every task report with 1–2 lines naming what you skipped or did not verify, and any remaining risk.
 
-- **ASD-STE100.**
-  - Always answer in ASD-STE100 Simplified Technical English for user reports, code comments, and commit messages.
-  - Always talk to me like I have ADHD.
-  - Always read CONTEXT.md/CONTEXT-MAP.md/GLOSSARY.md/GLOSSARY-MAP.md files, and use their ubiquitous language.
-
-### Execution
+## Execution
 
 - **Think before coding.** State assumptions, define success criteria, surface material tradeoffs, and push back when warranted.
-- **Surgical changes.** Touch only files and behavior required by the goal.
+- **Surgical changes.** Touch only files and behavior required by the goal, plus broken windows you encounter. Before changing a signature, format, or shared behavior, grep every caller, test, fixture, config, and export it affects.
 - **Goal-driven execution.** Verify every success criterion. Repeat until all pass, or report the blocker.
-- **Root cause first.** When real behavior differs from expected behavior, read the evidence (logs, state, code path) before you name a cause. Report what you checked and what it showed.
-- **Source before snippets.** External open-source repos are cloned read-only in `~/clones`. Read the clone before web docs, and clone a missing repo there with `--depth 1`. Ask before you update a clone.
+- **Bug fixes.** Start with a failing end-to-end reproduction matching real user experience. Read the evidence (logs, state, code path) before naming a cause. Fix the root cause once in shared code, and report what you checked and what it showed.
+- **Source before snippets.** Read external open-source repos from read-only clones in `~/clones` before web docs. Clone missing repos there with `--depth 1`. Ask before updating an existing clone.
 
-### Design
+## Design
 
-Listed in decision order: exist, find, start, structure, remove.
+Decision order: exist, find, start, structure, remove.
 
-- **YAGNI.** Implement the simplest solution that fully meets the current requirement. Add an abstraction, configuration item, or indirection layer only when a present requirement needs it.
-- **Reuse first.** Before you implement common functionality, inspect the current dependencies, their documentation, and their type definitions. Use an existing capability when it meets the requirement. Otherwise, use a mature, maintained library when it reduces total complexity or improves reliability.
-- **Proven patterns.** Before you design an architectural mechanism, study established implementations of the same problem. Use a proven pattern when it meets the current requirements and constraints.
-- **Walking skeleton.** First complete the smallest version that runs end to end. Then add features in layers on that stable base.
-- **Lasting design.** When multiple solutions meet the requirement, select the solution that best supports expected changes in requirements, domain documents, or ADRs.
-- **Information hiding.** Hide implementation complexity behind small public interfaces. Separate concerns that change for different reasons.
-- **File size.** Keep source files at 500 lines or fewer. When a file reaches the limit, split it by responsibility before adding more code. Exclude generated and vendor files. A test file is exempt: one suite stays in one file, however long. Then a case is found by its suite and by its own name.
-- **Removal.** When you replace deprecated code, delete its paths, compatibility layers, fallbacks, and migration mechanisms in the same change.
+- **YAGNI.** Build the simplest solution that meets the current requirement. Add abstractions, config, or indirection only for a present requirement. Always keep trust-boundary validation, data-loss error handling, security, accessibility, and requested behavior. Mark deliberate shortcuts with `shortcut: <limit>, <upgrade trigger>`.
+- **Reuse first.** Pick the first option that fits before writing custom code:
+  1. Existing codebase helper, component, or pattern.
+  2. Standard library, platform, or browser-native feature.
+  3. Installed dependency (read its docs and types first).
+  4. Mature, maintained library when it materially reduces complexity or improves reliability. Write minimal custom code instead of adding a dependency for a few lines.
+- **Proven patterns.** Study established implementations (including `~/clones`) before designing an architectural mechanism, and use a proven pattern that fits current constraints.
+- **Walking skeleton.** Ship the smallest end-to-end version first, then layer features on that stable base.
+- **Lasting design.** When equal solutions meet the requirement, pick the one that best fits expected changes in requirements, domain docs, or ADRs.
+- **Information hiding.** Hide complexity behind small public interfaces. Separate concerns that change for different reasons.
+- **File size.** Keep source files at 500 lines or fewer; split by responsibility before adding more code. Generated, vendor, and test files (one suite per file) are exempt.
+- **Removal.** When replacing deprecated code, delete its paths, compatibility layers, fallbacks, and migration code in the same change.
 
-### Testing and quality
+## Testing and quality
 
-- **E2E reproduction.** When doing bug fixes, always start by reproducing the bug in an E2E setting as closely aligned with how an end user would experience it as possible. This makes sure you find the real problem so your fix will actually solve it.
-- **Pixel perfection.** When end-to-end testing a product, be picky about the UI. If something clearly looks off, even if not directly related to your current work, get it fixed along the way.
-- **Broken windows.** Apply that same standard to lint, test failures, and test flakiness. If you see one, even if not caused by your current work, get it fixed.
-- **Foreground test runs.** Run tests in the foreground and pass `timeout` to `bash`. Never send a test run to the background with `&`, and never poll one with `sleep`. One session spent 74.6 minutes of `sleep` across three threads, and six of those sleeps outlived runs that had already finished or failed.
+- **Broken windows.** Fix visible UI defects, lint errors, test failures, and test flakiness you encounter, even when pre-existing.
+- **Foreground test runs.** Run tests in the foreground with a `bash` `timeout`. Never background tests with `&` or poll with `sleep`.
 
 ## Pi harness
 
-For `poteto-mode`, its playbooks, or a routed pstack skill (`arena`, `swarm`, `interrogate`, `how`, `no-comments`, `figure-it-out`) inside Pi, read `~/.agents/skills/pi-harness/SKILL.md` before the first step.
+Inside Pi, read `~/.agents/skills/pi-harness/SKILL.md` before the first step of `poteto-mode`, its playbooks, or any routed pstack skill (`arena`, `swarm`, `interrogate`, `how`, `no-comments`, `figure-it-out`).
