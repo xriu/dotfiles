@@ -52,7 +52,9 @@
     "treeFilterMode": "no-tools",
     "extensionChangelogVersions": {
         "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-        "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
+        "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
+        "{\"source\":\"npm:pi-checklist\",\"scope\":\"user\"}": "4.3.0",
+        "{\"source\":\"npm:pi-subagent-manager\",\"scope\":\"user\"}": "1.20.0"
     },
     "notices": {
         "cacheMisses": true,
