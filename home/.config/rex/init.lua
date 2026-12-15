@@ -27,3 +27,7 @@ rex.bind("cmd+shift+f", "factory_panel")
 
 -- rex-annotate: annotate terminal output and send notes to an agent
 dofile(home .. "/Personal/rex-plugins/extensions/annotate/rex-annotate.lua")
+
+-- rex-schedules: the schedule jobs panel
+dofile("/Users/xavier.riu/Personal/rex-plugins/extensions/schedules/rex-schedules.lua")
+rex.bind("cmd+shift+e", "schedules_panel")
