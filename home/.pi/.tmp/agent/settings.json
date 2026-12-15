@@ -23,7 +23,6 @@
             "source": "npm:@plannotator/pi-extension",
             "skills": []
         },
-        "npm:@dietrichgebert/ponytail",
         "npm:@ff-labs/pi-fff",
         "npm:@juicesharp/rpiv-todo",
         "npm:@nicknisi/pi-cloak",
