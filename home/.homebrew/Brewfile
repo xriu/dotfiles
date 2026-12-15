@@ -4,7 +4,6 @@
 tap "anomalyco/tap"
 tap "databricks/tap"
 tap "erkamyaman/tap"
-tap "hudochenkov/sshpass"
 tap "libracoder/kiri"
 tap "omlahore/tap"
 tap "oven-sh/bun"
