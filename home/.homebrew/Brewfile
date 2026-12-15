@@ -81,7 +81,6 @@ brew "go" # Open source programming language to build simple/reliable/efficient 
 brew "gradle" # Open-source build automation tool based on the Groovy and Kotlin DSL
 brew "grep" # GNU grep, egrep and fgrep
 brew "hadolint" # Smarter Dockerfile linter to validate best practices
-brew "hudochenkov/sshpass/sshpass" # Non-interactive SSH password auth
 brew "jenv" # Manage your Java environment
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "lazydocker" # A tool for managing docker containers with a simple, intuitive interface
