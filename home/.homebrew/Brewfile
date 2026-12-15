@@ -123,7 +123,6 @@ brew "swaks" # SMTP client
 brew "ta-lib" # Technical Analysis Library
 brew "tealdeer" # Tldr client in Rust
 brew "terragrunt" # Thin wrapper for Terraform e.g. for locking state
-brew "tfenv" # Terraform version manager
 brew "tfmv" # tfmv is a CLI to rename Terraform resources
 brew "tfsec" # Static analysis security scanner for your terraform code
 brew "tfswitch" # Command-line tool to switch between Terraform versions
