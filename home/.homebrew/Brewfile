@@ -29,7 +29,6 @@ cask "ladybird" # Web browser
 cask "libracoder/kiri/kiri" # Container runtime for the Docker CLI, Compose and buildx
 cask "microsoft-teams" # Meet, chat, call, and collaborate in just one place
 cask "mongodb-compass" # Interactive tool for analyzing MongoDB data
-cask "openpencil" # Open-source design editor compatible with Figma
 cask "pearcleaner" # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "sentry-cli" # Sentry command-line interface
 cask "session-manager-plugin" # Plugin for AWS CLI to start and end sessions that connect to managed instances
