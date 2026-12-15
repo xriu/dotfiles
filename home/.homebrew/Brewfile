@@ -136,7 +136,6 @@ brew "uv" # Universal Version Manager
 brew "vim" # Vi 'workalike' with many additional features
 brew "websocat" # Command-line client for WebSockets
 brew "wget" # Internet file retriever
-brew "whisper.cpp" # Port of OpenAI's Whisper model in C/C++
 brew "worktrunk" # CLI for Worktrunk, a tool to manage your workspaces and projects
 brew "yt-dlp" # YouTube stream URLs for frame extraction
 brew "zellij" # Terminal multiplexer
