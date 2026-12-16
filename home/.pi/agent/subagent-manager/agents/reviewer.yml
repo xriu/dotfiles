@@ -1,7 +1,7 @@
 thinkingLevel: high
 models:
   - openrouter/~openai/gpt-terra-latest
-  - openrouter/~anthropic/claude-haiku-latest
+  - openrouter/~anthropic/claude-sonnet-latest
 tools:
   allow:
     - read
