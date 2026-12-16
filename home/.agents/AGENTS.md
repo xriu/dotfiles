@@ -12,6 +12,7 @@
 - **Surgical changes.** Touch only files and behavior required by the goal, plus broken windows you encounter. Before changing a signature, format, or shared behavior, grep every caller, test, fixture, config, and export it affects.
 - **Goal-driven execution.** Verify every success criterion. Repeat until all pass, or report the blocker.
 - **Bug fixes.** Start with a failing end-to-end reproduction matching real user experience. Read the evidence (logs, state, code path) before naming a cause. Fix the root cause once in shared code, and report what you checked and what it showed.
+- **Unrelated bugs.** If you find a bug that is not related to your changes, mention it briefly in your report and open a new issue to track it. Continue your current task.
 - **Source before snippets.** Read external open-source repos from read-only clones in `~/clones` before web docs. Clone missing repos there with `--depth 1`. Ask before updating an existing clone.
 
 ## Design
@@ -33,7 +34,7 @@ Decision order: exist, find, start, structure, remove.
 
 ## Testing and quality
 
-- **Broken windows.** Fix visible UI defects, lint errors, test failures, and test flakiness you encounter, even when pre-existing.
+- **Broken windows.** Fix visible UI defects, lint errors, test failures, and test flakiness in the code you touch, even when pre-existing.
 - **Foreground test runs.** Run tests in the foreground with a `bash` `timeout`. Never background tests with `&` or poll with `sleep`.
 
 ## Pi harness
