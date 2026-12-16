@@ -18,6 +18,7 @@ function install_osx_packages() {
     mac_setup || return 1
     agents_setup || return 1
     fish_setup || return 1
+    rex_setup || return 1
 
     # Cleanup
     brew cleanup
@@ -126,6 +127,17 @@ function agents_setup() {
     link_dotfile "$HOME/dotfiles/home/.agents" "$HOME/.agents" || return 1
 
     "$HOME/dotfiles/scripts/link-agents.sh" skills
+
+}
+
+function rex_setup() {
+
+    echo "Rex setup"
+
+    # Rex reads one init.lua from its config folder, so the repo file is the source.
+    link_dotfile \
+        "$HOME/dotfiles/home/.config/rex/init.lua" \
+        "$HOME/.config/rex/init.lua" || return 1
 
 }
 
