@@ -1,6 +1,6 @@
-thinkingLevel: medium
+thinkingLevel: high
 models:
-  - openrouter/~google/gemini-hydrogen-latest
+  - openrouter/~google/gemini-helium-latest
   - openrouter/~anthropic/claude-sonnet-latest
 tools:
   allow:

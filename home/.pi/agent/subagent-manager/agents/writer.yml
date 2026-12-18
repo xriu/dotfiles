@@ -1,4 +1,4 @@
-thinkingLevel: medium
+thinkingLevel: high
 models:
-  - openrouter/~google/gemini-carbon-latest
+  - openrouter/~google/gemini-helium-latest
   - openrouter/~anthropic/claude-opus-latest

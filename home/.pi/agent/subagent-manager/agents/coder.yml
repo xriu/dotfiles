@@ -1,7 +1,7 @@
 thinkingLevel: max
 models:
   - openrouter/~deepseek/deepseek-flash-latest
-  - openrouter/~anthropic/claude-haiku-latest
+  - openrouter/~google/gemini-helium-latest
 tools:
   allow:
     - read
