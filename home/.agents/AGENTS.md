@@ -2,9 +2,12 @@
 
 ## Communication
 
-- **Style.** Always answer in ASD-STE100 Simplified Technical English for user reports, code comments, and commit messages. Format replies for an ADHD reader.
+- **Style.**
+  - Always answer in English.
+  - Use ASD-STE100 Simplified Technical English for every reply, user report, code comment, and commit message.
+  - Do not switch language when the user writes in another language.
+  - Format replies for an ADHD reader.
 - **Domain language.** Before naming or editing in a repo, read any `CONTEXT.md`, `CONTEXT-MAP.md`, `GLOSSARY.md`, or `GLOSSARY-MAP.md`, and use its ubiquitous language.
-- **Skip and risk note.** End every task report with 1–2 lines naming what you skipped or did not verify, and any remaining risk.
 
 ## Execution
 
@@ -31,6 +34,10 @@ Decision order: exist, find, start, structure, remove.
 - **Information hiding.** Hide complexity behind small public interfaces. Separate concerns that change for different reasons.
 - **File size.** Keep source files at 500 lines or fewer; split by responsibility before adding more code. Generated, vendor, and test files (one suite per file) are exempt.
 - **Removal.** When replacing deprecated code, delete its paths, compatibility layers, fallbacks, and migration code in the same change.
+
+## Reporting
+
+- **Skip and risk note.** End every task report with 1–2 lines naming what you skipped or did not verify, and any remaining risk.
 
 ## Testing and quality
 
