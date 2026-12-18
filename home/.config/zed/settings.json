@@ -196,18 +196,6 @@
         "arguments": ["stdio"],
       },
     },
-    "oxlint": {
-      "binary": {
-        "path": "/opt/homebrew/bin/oxlint",
-        "arguments": ["--lsp"],
-      },
-    },
-    "oxfmt": {
-      "binary": {
-        "path": "/opt/homebrew/bin/oxfmt",
-        "arguments": ["--lsp"],
-      },
-    },
   },
   "minimap": {
     "current_line_highlight": "line",
