@@ -1,2 +1,2 @@
 set -gx STARSHIP_LOG error
-starship init fish | source
+status is-interactive; and starship init fish | source
