@@ -36,7 +36,6 @@ function common_configuration() {
         "$HOME/.ssh" \
         "$HOME/.config" \
         "$HOME/.aws" \
-        "$HOME/.jenv" \
         "$HOME/.GIS-lm-build" \
         "$HOME/Pictures/screenshots"
     chmod 700 "$HOME/.ssh"
@@ -64,15 +63,6 @@ function common_configuration() {
         ssh-keygen -t rsa -f "$HOME/.ssh/id_github" -q -P ""
         cat "$HOME/.ssh/id_github.pub"
     fi
-
-    # Link Homebrew binaries for tools that hardcode /usr/local/bin
-    local bin
-    for bin in aws session-manager-plugin; do
-        if [[ "$(readlink "/usr/local/bin/$bin" 2>/dev/null || true)" != "/opt/homebrew/bin/$bin" ]]; then
-            sudo mkdir -p /usr/local/bin
-            sudo ln -sfn "/opt/homebrew/bin/$bin" "/usr/local/bin/$bin"
-        fi
-    done
 
     # Mute the startup chime when not already muted
     if [[ "$(nvram SystemAudioVolume 2>/dev/null | awk '{print $2}' || true)" != "%80" ]]; then

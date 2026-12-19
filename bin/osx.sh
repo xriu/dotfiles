@@ -15,7 +15,6 @@ function install_osx_packages() {
 
     brew_setup || return 1
     mise_setup || return 1
-    mac_setup || return 1
     agents_setup || return 1
     fish_setup || return 1
     rex_setup || return 1
@@ -106,13 +105,6 @@ function mise_setup() {
             ln -sfn "$installs/$rel" "$HOME/Applications/${rel##*/}"
         fi
     done
-
-}
-
-function mac_setup() {
-
-    echo "JENV set java virtual machines"
-    jenv add /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 
 }
 

@@ -9,7 +9,6 @@ set -gx LC_ALL $LANG
 set -gx GPG_TTY (tty)
 set -gx TYPESAFE_JUDGMENTS 1
 set -gx HOMEBREW_NO_ENV_HINTS 1
-set -gx JAVA_HOME /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 set -gx RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/config
 
 # Sync secrets to the macOS GUI session so GUI apps (e.g. bb) inherit them.
@@ -32,12 +31,10 @@ fish_add_path /usr/bin
 fish_add_path /usr/local/bin
 fish_add_path /opt/homebrew/bin
 fish_add_path $HOME/.cargo/bin
-fish_add_path $JAVA_HOME/bin
 fish_add_path $HOME/bin
 fish_add_path $HOME/.amp/bin
 fish_add_path $HOME/.console-ninja/.bin
 fish_add_path $HOME/.GIS-lm-build/bin
-fish_add_path $HOME/.jenv/bin
 fish_add_path $HOME/.local/bin
 
 # Ensure cargo/rustup takes precedence over Homebrew's rust

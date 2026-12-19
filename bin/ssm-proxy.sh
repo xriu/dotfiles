@@ -7,6 +7,9 @@
 #################################################
 set -eu
 
+# Include Homebrew and mise shims so non-interactive ssh ProxyCommand finds aws and session-manager-plugin.
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+
 ID="$1"
 SSH_USER="$2"
 SSH_PORT="$3"
