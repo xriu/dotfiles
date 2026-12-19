@@ -87,9 +87,12 @@ link_config() {
         link "$HOME_SRC/.pi/agent/$name" "$HOME/.pi/agent/$name"
     done
 
-    # Fish user bash extension. Link the whole directory so the Pi package and
-    # auto-discovery paths resolve to the repo copy.
-    link "$HOME_SRC/.pi/agent/extensions/fish-user-bash" "$HOME/.pi/agent/extensions/fish-user-bash"
+    # fish-user-bash moved to the pi-extensions package. Remove the stale link
+    # from older setups but keep any unrelated local extensions.
+    local stale_fish="$HOME/.pi/agent/extensions/fish-user-bash"
+    if [[ -L "$stale_fish" && "$(readlink "$stale_fish")" == "$HOME_SRC/.pi/agent/extensions/fish-user-bash" ]]; then
+        rm "$stale_fish"
+    fi
 
     # Claude Code. Runtime state (credentials, history, skills) stays local.
     for name in settings.json status-line.sh rules/AGENTS.md; do
