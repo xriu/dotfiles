@@ -6,14 +6,14 @@ test -f ~/.config/fish/config.local.fish; and source ~/.config/fish/config.local
 
 # Exports
 set -gx LC_ALL $LANG
-set -gx GPG_TTY (tty)
+status is-interactive; and set -gx GPG_TTY (tty)
 set -gx TYPESAFE_JUDGMENTS 1
 set -gx HOMEBREW_NO_ENV_HINTS 1
 set -gx RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/config
 
 # Sync secrets to the macOS GUI session so GUI apps (e.g. bb) inherit them.
 # Skip missing values and systems without launchctl.
-if type -q launchctl
+if status is-interactive; and type -q launchctl
     launchctl setenv TYPESAFE_JUDGMENTS 1
     for name in TYPESAFE_API_KEY OPENROUTER_API_KEY OPENCODE_API_KEY CRAWL4AI_API_TOKEN
         if set -q $name; and test (count $$name) -eq 1; and test -n "$$name"

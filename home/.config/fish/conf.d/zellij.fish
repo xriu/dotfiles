@@ -1,4 +1,5 @@
 # Zellij - terminal multiplexer auto-start and pane hooks
+status is-interactive; or return
 command -q zellij; or return
 set -q ZELLIJ; and return
 
