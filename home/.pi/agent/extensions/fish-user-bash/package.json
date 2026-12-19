@@ -1,0 +1,7 @@
+{
+  "name": "fish-user-bash",
+  "private": true,
+  "pi": {
+    "extensions": ["index.ts"]
+  }
+}
