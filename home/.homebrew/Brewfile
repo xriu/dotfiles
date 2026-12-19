@@ -30,10 +30,7 @@ cask "microsoft-teams" # Meet, chat, call, and collaborate in just one place
 cask "mongodb-compass" # Interactive tool for analyzing MongoDB data
 cask "pearcleaner" # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "sentry-cli" # Sentry command-line interface
-cask "session-manager-plugin" # Plugin for AWS CLI to start and end sessions that connect to managed instances
 cask "shayanabbas1/dbdelve/dbdelve" # Fast, native, multi-engine database client
-cask "temurin" # JDK from the Eclipse Foundation (Adoptium)
-cask "temurin@21" # JDK from the Eclipse Foundation (Adoptium)
 cask "tinycast" # A small, native launcher for your apps, clipboard, snippets and windows
 cask "tldraw" # Whiteboard-style drawing app
 cask "twingate" # Secure network access to cloud resources
@@ -79,7 +76,6 @@ brew "go" # Open source programming language to build simple/reliable/efficient 
 brew "gradle" # Open-source build automation tool based on the Groovy and Kotlin DSL
 brew "grep" # GNU grep, egrep and fgrep
 brew "hadolint" # Smarter Dockerfile linter to validate best practices
-brew "jenv" # Manage your Java environment
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "lazydocker" # A tool for managing docker containers with a simple, intuitive interface
 brew "lazygit" # Simple terminal UI for git commands
