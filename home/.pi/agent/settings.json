@@ -26,11 +26,11 @@
                 "extensions/pi/custom-header/**",
                 "extensions/pi/prompt-suggester/**",
                 "extensions/pi/quiet-mode/**",
-                "extensions/pi/fish-user-bash/**"
+                "extensions/pi/fish-user-bash/**",
+                "extensions/pi/clarify/**"
             ]
         },
         "npm:pi-checklist",
-        "npm:pi-clarify",
         "npm:pi-context-view",
         "npm:pi-rewind",
         "npm:pi-subagent-manager",
