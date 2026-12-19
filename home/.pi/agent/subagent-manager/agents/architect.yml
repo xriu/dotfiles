@@ -9,6 +9,7 @@ tools:
     - find
     - ls
     - bash
+    - write
     - agent_update
     - agent_pause
     - agent_types

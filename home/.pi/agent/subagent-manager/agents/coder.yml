@@ -13,4 +13,11 @@ tools:
     - ls
     - agent_update
     - agent_pause
+    - agent_types
+    - agent_spawn
+    - agent_wait
+    - agent_status
+    - agent_output
+    - agent_steer
+    - agent_stop
     - codemode
