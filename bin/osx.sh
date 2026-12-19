@@ -1,13 +1,25 @@
 #!/bin/bash
 
+# Return 0 when the current user is root or in the macOS admin group.
+function is_admin() {
+    [[ $EUID -eq 0 ]] || id -Gn | tr ' ' '\n' | grep -qx 'admin'
+}
+
 # Install packages
 function install_osx_packages() {
 
-    # Install Homebrew when missing
+    # Load Homebrew from /opt/homebrew when present, or install it when permitted.
     if ! command -v brew >/dev/null 2>&1; then
-        echo "Installing homebrew"
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        eval "$(/opt/homebrew/bin/brew shellenv)"
+        if [[ -x /opt/homebrew/bin/brew ]]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        elif [[ -d /opt/homebrew && -w /opt/homebrew ]] || is_admin; then
+            echo "Installing homebrew"
+            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        else
+            echo "Cannot install Homebrew without admin privileges. Ask IT to create a user-owned /opt/homebrew and install Xcode CLT." >&2
+            return 1
+        fi
     fi
 
     # Update
@@ -34,9 +46,11 @@ function brew_setup() {
 
     link_dotfile "$brewfile_src" "$brewfile_dst" || return 1
 
-    # Install Rosetta when missing
+    # Install Rosetta when missing; warn and continue if a standard user cannot install it.
     if [[ ! -f /Library/Apple/usr/share/rosetta/rosetta ]]; then
-        softwareupdate --install-rosetta --agree-to-license
+        if ! softwareupdate --install-rosetta --agree-to-license; then
+            echo "Warning: could not install Rosetta 2. Ask IT to install it if needed." >&2
+        fi
     fi
 
     # Trust every third-party tap declared in Brewfile before brew bundle loads it.
@@ -147,14 +161,18 @@ function fish_setup() {
     link_dotfile "$fish_src/config.fish" "$fish_dst/config.fish" || return 1
     link_dotfile "$HOME/dotfiles/home/.config/starship.toml" "$HOME/.config/starship.toml" || return 1
 
-    # Add Fish to /etc/shells and set it as the default shell
+    # Add Fish to /etc/shells and set it as the default shell when permitted.
     local fish_bin
     fish_bin="$(command -v fish)"
     if ! grep -qxF "$fish_bin" /etc/shells; then
-        echo "$fish_bin" | sudo tee -a /etc/shells >/dev/null
+        if is_admin; then
+            echo "$fish_bin" | sudo tee -a /etc/shells >/dev/null
+        else
+            echo "Skipping /etc/shells and chsh (no admin privileges). Ghostty launches Fish via config." >&2
+        fi
     fi
-    if [[ "${SHELL:-}" != "$fish_bin" ]]; then
-        chsh -s "$fish_bin"
+    if grep -qxF "$fish_bin" /etc/shells && [[ "${SHELL:-}" != "$fish_bin" ]]; then
+        chsh -s "$fish_bin" || echo "Warning: chsh failed. Set your terminal shell to $fish_bin directly." >&2
     fi
 
 }

@@ -1,5 +1,10 @@
 #!/bin/bash
 
+# Return 0 when the current user is root or in the macOS admin group.
+function is_admin() {
+    [[ $EUID -eq 0 ]] || id -Gn | tr ' ' '\n' | grep -qx 'admin'
+}
+
 # Function to get the architecture of the system
 function get_arch() {
 
@@ -64,9 +69,13 @@ function common_configuration() {
         cat "$HOME/.ssh/id_github.pub"
     fi
 
-    # Mute the startup chime when not already muted
+    # Mute the startup chime when not already muted and admin privileges exist.
     if [[ "$(nvram SystemAudioVolume 2>/dev/null | awk '{print $2}' || true)" != "%80" ]]; then
-        sudo nvram SystemAudioVolume=%80
+        if is_admin; then
+            sudo nvram SystemAudioVolume=%80
+        else
+            echo "Skipping startup chime mute (requires admin privileges)." >&2
+        fi
     fi
 
 }

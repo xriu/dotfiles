@@ -33,8 +33,12 @@ defaults write com.apple.screencapture location -string "${HOME}/Pictures/screen
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
 
-# Enable HiDPI display modes (requires restart)
-sudo defaults write /Library/Preferences/com.apple.windowserver DisplayResolutionEnabled -bool true
+# Enable HiDPI display modes when running as an admin user (requires restart)
+if [[ $EUID -eq 0 ]] || id -Gn | tr ' ' '\n' | grep -qx 'admin'; then
+	sudo defaults write /Library/Preferences/com.apple.windowserver DisplayResolutionEnabled -bool true
+else
+	echo "Skipping HiDPI display mode setting (requires admin privileges)." >&2
+fi
 
 ###############################################################################
 # Mission Control                                                            #
