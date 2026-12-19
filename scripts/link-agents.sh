@@ -87,6 +87,10 @@ link_config() {
         link "$HOME_SRC/.pi/agent/$name" "$HOME/.pi/agent/$name"
     done
 
+    # Fish user bash extension. Link the whole directory so the Pi package and
+    # auto-discovery paths resolve to the repo copy.
+    link "$HOME_SRC/.pi/agent/extensions/fish-user-bash" "$HOME/.pi/agent/extensions/fish-user-bash"
+
     # Claude Code. Runtime state (credentials, history, skills) stays local.
     for name in settings.json status-line.sh rules/AGENTS.md; do
         link "$HOME_SRC/.claude/$name" "$HOME/.claude/$name"

@@ -33,11 +33,13 @@
         "npm:pi-context-view",
         "npm:pi-rewind",
         "npm:pi-subagent-manager",
-        "npm:pi-web-access"
+        "npm:pi-web-access",
+        "extensions/fish-user-bash"
     ],
     "extensions": [
         "-extensions/omarchy/extensions/web-search.ts",
-        "-extensions/omarchy/extensions/web-fetch.ts"
+        "-extensions/omarchy/extensions/web-fetch.ts",
+        "-extensions/fish-user-bash/index.ts"
     ],
     "customHeader": {
         "enabled": true
