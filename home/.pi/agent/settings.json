@@ -25,7 +25,8 @@
                 "extensions/pi/command-gate/**",
                 "extensions/pi/custom-header/**",
                 "extensions/pi/prompt-suggester/**",
-                "extensions/pi/quiet-mode/**"
+                "extensions/pi/quiet-mode/**",
+                "extensions/pi/fish-user-bash/**"
             ]
         },
         "npm:pi-checklist",
@@ -33,13 +34,11 @@
         "npm:pi-context-view",
         "npm:pi-rewind",
         "npm:pi-subagent-manager",
-        "npm:pi-web-access",
-        "extensions/fish-user-bash"
+        "npm:pi-web-access"
     ],
     "extensions": [
         "-extensions/omarchy/extensions/web-search.ts",
-        "-extensions/omarchy/extensions/web-fetch.ts",
-        "-extensions/fish-user-bash/index.ts"
+        "-extensions/omarchy/extensions/web-fetch.ts"
     ],
     "customHeader": {
         "enabled": true
