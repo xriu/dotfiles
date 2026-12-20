@@ -27,7 +27,8 @@
                 "extensions/pi/prompt-suggester/**",
                 "extensions/pi/quiet-mode/**",
                 "extensions/pi/fish-user-bash/**",
-                "extensions/pi/clarify/**"
+                "extensions/pi/clarify/**",
+                "extensions/pi/tool-call-markers/**"
             ]
         },
         "npm:pi-checklist",
