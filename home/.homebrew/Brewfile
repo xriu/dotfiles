@@ -3,6 +3,7 @@
 # Third-party taps
 tap "anomalyco/tap"
 tap "databricks/tap"
+tap "deepanshumishraa/tap"
 tap "erkamyaman/tap"
 tap "libracoder/kiri"
 tap "omlahore/tap"
@@ -31,6 +32,7 @@ cask "mongodb-compass" # Interactive tool for analyzing MongoDB data
 cask "pearcleaner" # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "sentry-cli" # Sentry command-line interface
 cask "shayanabbas1/dbdelve/dbdelve" # Fast, native, multi-engine database client
+cask "deepanshumishraa/tap/sheet", trusted: true, args: { appdir: "~/Applications" } # Local-first design tool with an infinite canvas
 cask "tinycast" # A small, native launcher for your apps, clipboard, snippets and windows
 cask "tldraw" # Whiteboard-style drawing app
 cask "twingate" # Secure network access to cloud resources
@@ -61,7 +63,7 @@ brew "databricks/tap/databricks" # Databricks CLI
 brew "dive" # Tool for exploring each layer in a docker image
 brew "docker" # Pack, ship and run any application as a lightweight container
 brew "docker-compose" # Isolated development environments using Docker
-brew "docker-slim" # Minify and secure Docker images
+brew "mintoolkit" # Minify and secure Docker images
 brew "eslint" # AST-based pattern checker for JavaScript
 brew "fd" # Simple, fast and user-friendly alternative to find
 brew "ffmpeg" # Frame extraction, video thumbnails, local video duration
