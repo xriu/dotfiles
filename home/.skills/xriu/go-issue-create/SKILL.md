@@ -1,7 +1,7 @@
 ---
 name: go-issue-create
-description: Please create an issue
+description: Create issues
 disable-model-invocation: true
 ---
 
-Please create an issue
+Create a parent issue and one sub-issue per finding. Process findings in sequence, serially. Label the parent `factory:epic`, and add `ready-for-agent` if triage isn't needed.

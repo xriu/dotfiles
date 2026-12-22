@@ -1,7 +1,7 @@
 ---
 name: go-issue-update
-description: Update issue with all recommendations
+description: Update issues
 disable-model-invocation: true
 ---
 
-Update issue with all recommendations
+Update parent-issue/sub-issues with all recommendations
