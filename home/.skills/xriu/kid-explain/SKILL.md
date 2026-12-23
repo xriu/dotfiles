@@ -43,7 +43,7 @@ Explain the current topic as one self-contained HTML page of short stories a chi
             font-size: 13px; color: #6b5b4a; margin-bottom: 18px; }
   .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px;
          vertical-align: -2px; margin-right: 6px; }
-  .dot.solid { background: #fff; border: 2px solid #26201a; }
+  .dot.solid { background: #e8f1ff; border: 2px solid #2f5bd0; }
   .dot.grey { background: #f1f1f1; border: 2px dashed #b9b9b9; }
   .grid { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
   .card { background: #fff; border: 3px solid #e6dccb; border-radius: 20px;
@@ -55,10 +55,10 @@ Explain the current topic as one self-contained HTML page of short stories a chi
   @media (min-width: 720px) { .row { grid-template-columns: 1fr 1fr; } }
   .box { border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
   .before { background: #f1f1f1; border: 2px dashed #b9b9b9; }
-  .after  { background: #fff; border: 2px solid #26201a; }
+  .after  { background: #e8f1ff; border: 2px solid #2f5bd0; }
   .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
   .before .tag { color: #777; }
-  .after .tag { color: #26201a; }
+  .after .tag { color: #1f3f9e; }
   .big { font-size: 30px; line-height: 1; }
   .story { font-size: 16px; line-height: 1.35; }
   .why { margin-top: 12px; font-size: 14px; color: #6b5b4a; background: #fff6e8;
