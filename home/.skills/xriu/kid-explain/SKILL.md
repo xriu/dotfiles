@@ -1,6 +1,7 @@
 ---
 name: kid-explain
 description: Turn a change, PR, or concept into a kid-friendly before/after HTML chart with simple daily-life stories and emoji. Use when the user asks to explain something for a kid, asks for a more visual chart, or says the current explanation is hard to understand.
+disable-model-invocation: true
 ---
 
 # Kid explain
