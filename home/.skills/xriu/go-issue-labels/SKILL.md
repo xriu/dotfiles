@@ -7,5 +7,5 @@ disable-model-invocation: true
 # Update issue labels
 
 - If the issue is a parent issue, add the `factory:epic` label.
-- If the issue is a sub-issue or a standalone issue, add the `ready-for-agent` label.
-- Remove the `needs-triage` label.
+- If triage is not needed, add the `ready-for-agent` label to each sub-issue and each standalone issue.
+- Remove the `needs-triage` label from each issue that has `ready-for-agent`.
