@@ -6,7 +6,7 @@
     "defaultModel": "~deepseek/deepseek-flash-latest",
     "enabledModels": ["openrouter/**", "opencode-go/**"],
     "defaultProjectTrust": "always",
-    "defaultThinkingLevel": "max",
+    "defaultThinkingLevel": "high",
     "defaultTools": ["+codemode"],
     "hideThinkingBlock": true,
     "packages": [
