@@ -29,6 +29,7 @@ cask "libracoder/kiri/kiri" # Container runtime for the Docker CLI, Compose and 
 cask "microsoft-teams" # Meet, chat, call, and collaborate in just one place
 cask "mongodb-compass" # Interactive tool for analyzing MongoDB data
 cask "pearcleaner" # Utility to uninstall apps and remove leftover files from old/uninstalled apps
+cask "rex-app" # Terminal multiplexer with persistent sessions
 cask "sentry-cli" # Sentry command-line interface
 cask "shayanabbas1/dbdelve/dbdelve" # Fast, native, multi-engine database client
 cask "tinycast" # A small, native launcher for your apps, clipboard, snippets and windows
