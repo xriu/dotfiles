@@ -85,5 +85,8 @@ alias pi-list="npm ls --prefix ~/.pi/agent/npm --depth=0"
 # Update
 alias update="brew-update; pi update --all; rustup-update; mise-update; npm-update; bun-update"
 
+# Boot
+alias winboot="sudo efibootmgr -n 0000 && reboot"
+
 # LM internal alias
 functions -e lm 2>/dev/null
