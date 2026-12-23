@@ -1,4 +1,4 @@
-thinkingLevel: high
+thinkingLevel: medium
 models:
   - openrouter/~google/gemini-neon-latest
   - openrouter/~anthropic/claude-opus-latest
