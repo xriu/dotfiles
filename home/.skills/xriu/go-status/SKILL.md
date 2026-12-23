@@ -15,22 +15,22 @@ Read-only report: inspect the repo tracker and print the current state, implemen
      `gh repo view --json nameWithOwner,defaultBranchRef`
    - Open issues (open blockers are `blockedBy.nodes` where `state == "OPEN"`):
      `gh issue list --state open --limit 100 --json number,title,labels,blockedBy,parent,subIssuesSummary,body`
-   - Recent closed issues and merged PRs (to fill active-chain progress, find `in-epic` child merges, and list recently finished chains):
+   - Recent closed issues and merged PRs (to fill active-chain progress, find `in-epic` sub-issue merges, and list recently finished chains):
      `gh issue list --state closed --limit 20 --json number,title,parent,closedByPullRequestsReferences,subIssuesSummary`
      `gh pr list --state merged --limit 20 --json number,title,headRefName,baseRefName,closingIssuesReferences`
    - Open PRs:
      `gh pr list --state open --limit 50 --json number,title,headRefName,baseRefName,isDraft,mergeable,mergeStateStatus,reviewDecision,labels,statusCheckRollup,closingIssuesReferences`
    - Active workers (when present):
-     - If `${XDG_STATE_HOME:-~/.local/state}/rex-plugins/factory/active.json` exists, read it and filter entries to this `owner/repo` (covers `local` and `microvm` workers, with `kind`, `branch`, `agent`, `startedAt`). Inspect `runs/<id>/` beside it only when you need a local run's outcome or `needs-info` marker.
+     - If `${XDG_STATE_HOME:-~/.local/state}/rex-plugins/factory/active.json` exists, read it and keep the entries for this `owner/repo`. Entries cover `local` and `microvm` workers and include `kind`, `branch`, `agent`, and `startedAt`. Inspect `runs/<id>/` beside the file only when you need a local run outcome or the `needs-info` marker.
      - Run `git worktree list`. When `active.json` is absent, infer running workers from worktrees and `factory:running` labels.
      - Flag orphan claims (open issue with `factory:running` and no entry in `active.json`) and stale worktrees (worktree for a closed issue).
 
-   Done when every open issue and open PR has its parent/epic link, open blockers, checks, and worker state (including orphan claims).
+   Done when every open issue and open PR has its parent or epic link, open blockers, checks, and worker state, including orphan claims.
 
 2. Group work into chains and assign states:
-   - **Chain**: one parent issue plus its children (`parent.number`, `subIssuesSummary`, or `Part of #N` in body). Link PRs to issues via `closingIssuesReferences` or head branch name (`agent/issue-<n>`), because GitHub leaves `closingIssuesReferences` empty when `baseRefName` is not the default branch.
-     - **Epic chain** (`factory:epic` label, or an `agent/issue-<parent>` branch targeted by child PRs): child PRs merge into `agent/issue-<parent>` and leave child issues open as `in-epic`; one **landing PR** (`agent/issue-<parent> -> <base>`) merges and closes the parent and all children together.
-     - **Standard chain** (no `factory:epic`): child PRs merge into `<base>` and close their child issues; when all children close, close the parent manually.
+   - **Chain**: one parent issue and its sub-issues. Find the link in `parent.number`, `subIssuesSummary`, or `Part of #N` in the body. Link PRs to issues with `closingIssuesReferences` or the head branch name (`agent/issue-<n>`). GitHub leaves `closingIssuesReferences` empty when `baseRefName` is not the default branch.
+     - **Epic chain**: the parent has the `factory:epic` label, or child PRs target an `agent/issue-<parent>` branch. Child PRs merge into `agent/issue-<parent>` and leave sub-issues open as `in-epic`. One **landing PR** (`agent/issue-<parent> -> <base>`) merges and closes the parent and all sub-issues together.
+     - **Standard chain**: the parent has no `factory:epic` label. Child PRs merge into `<base>` and close their sub-issues. Close the parent manually when all sub-issues close.
    - **Standalone**: place open issues with no parent and open PRs with no linked issue (such as Dependabot or manual PRs) under `Standalone`.
    - Sort ready work by issue number (oldest first).
    - Assign each item one state using the **State model** table below (top-down, first match wins).
@@ -41,17 +41,17 @@ Read-only report: inspect the repo tracker and print the current state, implemen
 
 ## State model
 
-Evaluate child and standalone items top-down; the first matching row wins.
+Evaluate sub-issue and standalone items from the top. The first matching row wins.
 
-| State       | Rule                                                                                                                                         | Mark | Board column                                                                                                                              |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Closed      | Issue is closed (within an active or recently finished chain)                                                                                | `✅` | `DONE`                                                                                                                                    |
-| In-epic     | Open child whose PR merged into `agent/issue-<parent>`                                                                                       | `◆`  | `DONE` (tag `in-epic`)                                                                                                                    |
-| In review   | Open non-draft PR (add check tag: `[CI ✓]`, `[CI ✗]`, `[CI …]`, `[conflict]`, `[review]`, or active `fix-pr`/`review` worker)                | `◐`  | `IN REVIEW`                                                                                                                               |
-| In progress | Active worker in `active.json`, open draft PR, or (when `active.json` is absent) `factory:running` / active worktree                         | `●`  | `IN PROGRESS`                                                                                                                             |
-| Parked      | Open `blockedBy`, orphan claim, `needs-info`, `needs-triage`, `factory:vetoed`, `blocked`, paused/stopped epic, or missing `ready-for-agent` | `⏸`  | `PARKED`                                                                                                                                  |
-| Ready       | `ready-for-agent`, zero open blockers, no open PR, no active worker                                                                          | `○`  | `READY`                                                                                                                                   |
-| Open parent | Parent / epic issue (`open`, `ready to land`, or `ready to close`)                                                                           | `▓`  | Omit while children remain open; show in `IN REVIEW` if landing PR is open, `READY` if ready to land/close, or `PARKED` if paused/stopped |
+| State       | Rule                                                                                                                                            | Mark | Board column                                                                                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Closed      | Issue is closed (within an active or recently finished chain)                                                                                   | `✅`  | `DONE`                                                                                                                                                      |
+| In-epic     | Open sub-issue whose PR merged into `agent/issue-<parent>`                                                                                      | `◆`  | `DONE` (tag `in-epic`)                                                                                                                                      |
+| In review   | Open non-draft PR (add a check tag: `[CI ✓]`, `[CI ✗]`, `[CI …]`, `[conflict]`, `[review]`, or an active `fix-pr` or `review` worker)           | `◐`  | `IN REVIEW`                                                                                                                                                 |
+| In progress | Active worker in `active.json`, open draft PR, or active `factory:running` label or worktree when `active.json` is absent                       | `●`  | `IN PROGRESS`                                                                                                                                               |
+| Parked      | Open `blockedBy`, orphan claim, `needs-info`, `needs-triage`, `factory:vetoed`, `blocked`, paused or stopped epic, or missing `ready-for-agent` | `⏸`  | `PARKED`                                                                                                                                                    |
+| Ready       | `ready-for-agent`, zero open blockers, no open PR, no active worker                                                                             | `○`  | `READY`                                                                                                                                                     |
+| Open parent | Parent or epic issue in state `open`, `ready to land`, or `ready to close`                                                                      | `▓`  | Omit while sub-issues remain open. Show in `IN REVIEW` if the landing PR is open, in `READY` if ready to land or close, or in `PARKED` if paused or stopped |
 
 ## Report layout
 
@@ -72,13 +72,13 @@ One row per active chain (plus `Standalone` when present, and recently closed ch
 
 ```
 TLA-ts fixes  #268  █████░░░░░░░░░░░░░░░  1/4 in-epic           ▓ open (epic)
-Datadog       #52   ████████████████████  4/4 children merged   ▓ ready to close
-Jira          #62   ████████████████████  4/4 children merged   ✅ closed
+Datadog       #52   ████████████████████  4/4 sub-issues merged   ▓ ready to close
+Jira          #62   ████████████████████  4/4 sub-issues merged   ✅ closed
 UI prebuild   #24   ░░░░░░░░░░░░░░░░░░░░  0/6 tasks             ⏸ parked
 Standalone    —     ░░░░░░░░░░░░░░░░░░░░  0/1 open              ○ 1 ready
 ```
 
-Legend: `█` done/in-epic, `░` open, `▓` open parent, `✅` closed, `◆` in-epic, `◐` in review, `●` in progress, `○` ready, `⏸` parked.
+Legend: `█` done or in-epic, `░` open, `▓` open parent, `✅` closed, `◆` in-epic, `◐` in review, `●` in progress, `○` ready, `⏸` parked.
 
 ### Dependency graph
 
@@ -101,7 +101,7 @@ Datadog       #52 ▓ ready to close
 
 ### Board
 
-A five-column box: `PARKED | READY | IN PROGRESS | IN REVIEW | DONE`. Keep cells ASCII/text-only (no emojis) so borders align. Scope `DONE` to children of the chains shown in this report.
+A five-column box with `PARKED`, `READY`, `IN PROGRESS`, `IN REVIEW`, and `DONE`. Keep cells text-only so borders align. Do not use emojis in cells. Scope `DONE` to sub-issues of the chains shown in this report.
 
 ```
 ┌────────────────┬───────┬─────────────┬──────────────────────────┬────────────────────────┐
@@ -127,7 +127,7 @@ A numbered list of concrete actions (including orphan claims or stale worktrees 
 
 ### Skip and risk note
 
-End with one or two lines: what you did not verify and the remaining risk. Name open manual steps, such as a live check that needs a connected account, or a missing `active.json`.
+End with one or two lines that name what you did not verify and the remaining risk. Name open manual steps, such as a live check that needs a connected account, or a missing `active.json`.
 
 ## Rules
 
