@@ -1,7 +1,7 @@
-thinkingLevel: high
+thinkingLevel: medium
 models:
-  - openrouter/~openai/gpt-terra-latest
   - openrouter/~anthropic/claude-sonnet-latest
+  - openrouter/~openai/gpt-terra-latest
 tools:
   allow:
     - read
