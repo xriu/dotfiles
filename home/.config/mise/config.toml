@@ -5,6 +5,7 @@
 "cargo:cargo-watch"        = "latest"  # rerun cargo on file changes
 "cargo:deslop-please"      = "latest"  # deep-module linter
 "cargo:rustfilt"           = "latest"  # demangle Rust symbols
+"github:anomalyco/tear"    = "latest"  # concurrency and state bug finder
 "github:huacnlee/brewman"  = "latest"  # Homebrew manager app
 "github:huacnlee/disktree" = "latest"  # disk usage viewer
 cargo-binstall             = "latest"  # prebuilt binaries for cargo tools
