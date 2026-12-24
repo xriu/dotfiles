@@ -145,15 +145,6 @@ function rex_setup() {
         "$HOME/dotfiles/home/.config/rex/init.lua" \
         "$HOME/.config/rex/init.lua" || return 1
 
-    # The panel profiles and the factory policy live in the repo, so their edits stay tracked.
-    link_dotfile \
-        "$HOME/dotfiles/home/.config/rex-plugins/github/profiles.json" \
-        "$HOME/.config/rex-plugins/github/profiles.json" || return 1
-
-    link_dotfile \
-        "$HOME/dotfiles/home/.config/rex-plugins/factory/policy.json" \
-        "$HOME/.config/rex-plugins/factory/policy.json" || return 1
-
 }
 
 function fish_setup() {
