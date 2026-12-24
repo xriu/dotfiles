@@ -17,6 +17,7 @@ Don't write an exhaustive test first. Start small, see it work, and go deeper on
 - **Pass 1, a simple test.** One target, one host, two to four actions, one or two invariants, `maxSteps` around 10. For a property: one generator and one rule. Run it, plant a bug to prove it fails, replay the token, revert.
 - **Stop and report.** Tell the user what the test covers, that it passed (N runs), the planted bug it caught, and the replay command. Then ask whether to go deeper and what to add. If the user only asked you to write a test or a model, stop here: don't keep growing it on your own.
 - **Later passes, when asked** (or when the user asked you to hunt for bugs and pass 1 found nothing): add actions (edge operations, errors, cancellation, the next feature), add invariants, raise `maxSteps` and `--runs`, turn on `concurrency` and `--schedule random|pct`, stand in for an external service, or split the app into a system of hosts. One addition per pass, each run and reported.
+- **`all` argument.** When the user runs `/tear all`, do pass 1 and then every later-pass addition above, one addition per pass, in one turn. Each pass keeps its own run, planted bug, replay and revert. Skip the stop-and-ask between passes. If a pass finds a real bug, report it and stop the remaining passes. End with one report that lists every pass.
 
 ## The loop (each pass)
 
