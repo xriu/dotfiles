@@ -1,6 +1,7 @@
 ---
 name: micr-tear-apart
 description: Adversarially test and tear apart a repository with anomalyco/tear across property-based tests, model-based tests, concurrent rounds, task and database schedulers, browser components, Cloudflare Workers and Durable Objects, mobile hosts, and multi-process deterministic systems. Use when hunting concurrency, state, or protocol bugs with tear, running iterative or timeboxed tear campaigns, writing tear tests, or replaying, shrinking, viewing, pinning, and exporting tear failures. Do not use for plain unit tests (sequential CRUD, validation, single-example checks), generic duration-boxed work (timeboxed-iterating), or non-tear exploratory QA and bug hunts (bughunt, bugbash, dogfood).
+disable-model-invocation: true
 ---
 
 # Tear apart a repository with tear
@@ -78,6 +79,7 @@ Read [references/writing-and-triage.md](references/writing-and-triage.md) before
 ### Top-of-pass brake check
 
 Before every pass, evaluate the locked stop law from [references/campaign-modes.md](references/campaign-modes.md):
+
 - **Timebox:** run `date +%s` and compare against the deadline epoch. Stop if the deadline passed or the remaining time cannot fit one useful pass. Pass a bounded `--time <slice>` to `tear test` so one search batch never overruns the deadline. Never idle or sleep out the clock, and never stop an open-ended timebox early because progress "looks good".
 - **Iterations:** stop once the configured iteration count completes.
 - **Finite list:** stop as soon as every enumerated target is verified done. Never invent busywork.
@@ -123,13 +125,13 @@ Update `progress.md` and `cheatsheet.md` after every pass.
 
 ## Failure modes
 
-| Failure mode | Protection |
-| --- | --- |
-| Exit code `2` (inconclusive, zero trials, or passing token to `--shrink`) or `3` (usage, build, or infra error) | Never count exit `2` as pass and never report exit `3` as an app bug; fix the command, increase the time slice, or report the infrastructure blocker directly. |
-| `--replay --twice` reports `diverged across replays` (MBT) or `PBT_REPLAY` reports `FlakyFailure` (PBT) | Refuse to list the finding as a confirmed deterministic bug; isolate the clock/randomness/concurrency leak (virtual clock, strip timestamps from `observe`, `TEAR_DET=1`, or move async/stateful races from PBT into an MBT host) or label it `UNCONFIRMED (nondeterministic replay)`. |
-| Leftover planted bug or unauthorized app edit | Check `git diff` before and after every planted-bug proof, restore app files immediately if a run aborts, and refuse any app-code edits outside `fix-and-verify` mode. |
-| Container seccomp blocks Linux `unshare()`, or a required toolchain is missing in `tear doctor` | On `unshare()` permission failure, retry once with `--no-namespaces` (or `TEAR_NO_NAMESPACES=1`); when a toolchain is missing (such as Bun for TS model tests or Swift on Linux), stop and report or downgrade to a ready layer (such as PBT in the project's runner) instead of looping. |
-| Stale `tpbt1_` token after test edits, or subagents unavailable in `fan-out` mode | When `--replay` prints `stale token`, rerun `tear test` to mint a fresh token rather than trusting the stale check; when subagents are unavailable, fall back to `single` linear passes and record the downgrade in `progress.md`. |
+| Failure mode                                                                                                    | Protection                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exit code `2` (inconclusive, zero trials, or passing token to `--shrink`) or `3` (usage, build, or infra error) | Never count exit `2` as pass and never report exit `3` as an app bug; fix the command, increase the time slice, or report the infrastructure blocker directly.                                                                                                                            |
+| `--replay --twice` reports `diverged across replays` (MBT) or `PBT_REPLAY` reports `FlakyFailure` (PBT)         | Refuse to list the finding as a confirmed deterministic bug; isolate the clock/randomness/concurrency leak (virtual clock, strip timestamps from `observe`, `TEAR_DET=1`, or move async/stateful races from PBT into an MBT host) or label it `UNCONFIRMED (nondeterministic replay)`.    |
+| Leftover planted bug or unauthorized app edit                                                                   | Check `git diff` before and after every planted-bug proof, restore app files immediately if a run aborts, and refuse any app-code edits outside `fix-and-verify` mode.                                                                                                                    |
+| Container seccomp blocks Linux `unshare()`, or a required toolchain is missing in `tear doctor`                 | On `unshare()` permission failure, retry once with `--no-namespaces` (or `TEAR_NO_NAMESPACES=1`); when a toolchain is missing (such as Bun for TS model tests or Swift on Linux), stop and report or downgrade to a ready layer (such as PBT in the project's runner) instead of looping. |
+| Stale `tpbt1_` token after test edits, or subagents unavailable in `fan-out` mode                               | When `--replay` prints `stale token`, rerun `tear test` to mint a fresh token rather than trusting the stale check; when subagents are unavailable, fall back to `single` linear passes and record the downgrade in `progress.md`.                                                        |
 
 ## References
 
