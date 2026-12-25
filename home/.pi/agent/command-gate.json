@@ -15,6 +15,7 @@
             "aws * lookup-*",
             "aws * ls*",
             "aws * cp*",
+            "aws * invoke*",
             "aws * assume-role*",
             "aws * start-query*",
             "aws * update-microvm-image*",
