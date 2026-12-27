@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the project issue tracker. Leave the `ready-for-agent` and `needs-triage` labels off the spec: a spec is not a job yet, and no factory lane claims it before a person readies it or `to-tickets` splits it. Apply the type label, `bug` or `enhancement`, when it fits. A person adds `ready-for-agent` to start a standalone spec; for a split spec, a person adds `ready-for-agent` to the parent epic to start it.
 
 <spec-template>
 
