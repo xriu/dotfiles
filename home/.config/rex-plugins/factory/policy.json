@@ -1,4 +1,5 @@
 {
-  "needsApproval": false,
+  "needsApproval": true,
+  "needsVerify": true,
   "mergeWindow": "daily 00:00-24:00"
 }
