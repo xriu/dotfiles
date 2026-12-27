@@ -27,8 +27,7 @@
                 "extensions/pi/prompt-suggester/**",
                 "extensions/pi/fish-user-bash/**",
                 "extensions/pi/clarify/**",
-                "extensions/pi/tool-call-markers/**",
-                "extensions/pi/plan-panel/**"
+                "extensions/pi/tool-call-markers/**"
             ]
         },
         "npm:pi-checklist",
