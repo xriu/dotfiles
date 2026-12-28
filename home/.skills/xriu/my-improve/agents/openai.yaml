@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve"
+  short_description: "Find and verify a worthwhile codebase improvement"
+  default_prompt: "Use $improve to find and fix the most useful issue in this project. Show how you verified it."
