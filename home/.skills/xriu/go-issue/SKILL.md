@@ -39,7 +39,7 @@ One finding is one standalone issue. Two or more findings are one parent issue a
 
 Give every issue one category label, `bug` or `enhancement`, and the state label the repo's label table names.
 
-- A parent issue of an epic gets the repo's epic label (`factory:epic` in `rex-plugins`).
+- A parent issue of an epic gets the repo's epic label (`factory:epic`).
 - A sub-issue and a standalone issue get `needs-triage` when they carry no state label yet.
 - Remove `needs-triage` from an issue that carries `ready-for-agent` or `ready-for-human`.
 
