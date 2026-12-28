@@ -16,10 +16,6 @@
             "skills": []
         },
         {
-            "source": "npm:@plannotator/pi-extension",
-            "skills": []
-        },
-        {
             "source": "ssh://git@github.com/xriu/pi-extensions@main",
             "extensions": [
                 "extensions/pi/command-gate/**",
