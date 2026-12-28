@@ -21,7 +21,7 @@ Read-only report: inspect the repo tracker and print the current state, implemen
    - Open PRs:
      `gh pr list --state open --limit 50 --json number,title,headRefName,baseRefName,isDraft,mergeable,mergeStateStatus,reviewDecision,labels,statusCheckRollup,closingIssuesReferences`
    - Active workers (when present):
-     - If `${XDG_STATE_HOME:-~/.local/state}/rex-plugins/factory/active.json` exists, read it and keep the entries for this `owner/repo`. Entries cover `local` and `microvm` workers and include `kind`, `branch`, `agent`, and `startedAt`. Inspect `runs/<id>/` beside the file only when you need a local run outcome or the `needs-info` marker.
+     - If `${XDG_STATE_HOME:-~/.local/state}/*/factory/active.json` exists, read it and keep the entries for this `owner/repo`. Entries cover `local` and `microvm` workers and include `kind`, `branch`, `agent`, and `startedAt`. Inspect `runs/<id>/` beside the file only when you need a local run outcome or the `needs-info` marker.
      - Run `git worktree list`. When `active.json` is absent, infer running workers from worktrees and `factory:running` labels.
      - Flag orphan claims (open issue with `factory:running` and no entry in `active.json`) and stale worktrees (worktree for a closed issue).
 
