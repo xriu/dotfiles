@@ -1,6 +1,7 @@
 ---
-name: improve
+name: my-improve
 description: "Use for open-ended improvements to an existing repo, module or diff. Pick what to fix, audit for regressions, simplify tangled code, cut latency or resource use, strengthen slow or flaky tests, or turn AGENTS.md and skill rules into checks. Trigger on symptoms like 'clean this up before merge', 'too many queries', 'CI takes forever' or 'agents keep missing our conventions'. Skip new features, a single known bug or prescribed edit, and copy or visual polish."
+disable-model-invocation: true
 ---
 
 # Improve
@@ -11,13 +12,13 @@ description: "Use for open-ended improvements to an existing repo, module or dif
 
 Follow the user's outcome even if they don't name a lens. Bare lens names select a playbook. Use a path like `./tests` or a quoted name for a target with the same name. Scope “this change” to the diff and its callers. Use the current project for bare `improve`. Inspect repo instructions, local changes and available checks before choosing.
 
-| What hurts | Read only the matching playbook | Evidence |
-|---|---|---|
-| Wrong results, edge cases, regressions | [bugs](playbooks/bugs.md) | Failing example passes after fix |
-| Dead code, duplication, hard to change | [slop](playbooks/slop.md) | Fewer places to edit, same behaviour |
-| Users, builds or CI wait | [speed](playbooks/speed.md) | Elapsed time for the same work |
-| Queries, tokens, memory, bills | [cost](playbooks/cost.md) | Resources per successful action |
-| Flakes, slow suite, weak assertions | [tests](playbooks/tests.md) | Failures caught and suite time |
+| What hurts                              | Read only the matching playbook | Evidence                                  |
+| --------------------------------------- | ------------------------------- | ----------------------------------------- |
+| Wrong results, edge cases, regressions  | [bugs](playbooks/bugs.md)       | Failing example passes after fix          |
+| Dead code, duplication, hard to change  | [slop](playbooks/slop.md)       | Fewer places to edit, same behaviour      |
+| Users, builds or CI wait                | [speed](playbooks/speed.md)     | Elapsed time for the same work            |
+| Queries, tokens, memory, bills          | [cost](playbooks/cost.md)       | Resources per successful action           |
+| Flakes, slow suite, weak assertions     | [tests](playbooks/tests.md)     | Failures caught and suite time            |
 | Agent mistakes, bloated rules or skills | [context](playbooks/context.md) | Violations blocked, guidance still needed |
 
 For a vague request, trace one frequent or recently changed path. Prefer a reproduced wrong result, then the biggest measured delay or expense, then proven simplification. State the choice and evidence in one line. Don't run every lens. Combine explicit goals, or follow a second lens when it explains the first. For another goal define an observable outcome and a behaviour to preserve.
