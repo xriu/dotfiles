@@ -16,11 +16,13 @@ rust                       = "stable"  # Rust toolchain
 
 [tools."http:session-manager-plugin"]
 # AWS Systems Manager plugin for AWS CLI
-version          = "1.2.936.0"
-url              = "https://s3.amazonaws.com/session-manager-downloads/plugin/{{ version }}/mac_arm64/sessionmanager-bundle.zip"
-checksum         = "sha256:cac947db1a29bff24a1f8a6c9e7de2b107b56c603499f7f0b33ef6d6fcd9a1e0"
-strip_components = 1
-bin_path         = "bin"
+version           = "1.2.936.0"
+version_list_url  = "https://api.github.com/repos/aws/session-manager-plugin/tags"
+version_json_path = ".[].name"
+url               = "https://s3.amazonaws.com/session-manager-downloads/plugin/{{ version }}/mac_arm64/sessionmanager-bundle.zip"
+checksum          = "sha256:cac947db1a29bff24a1f8a6c9e7de2b107b56c603499f7f0b33ef6d6fcd9a1e0"
+strip_components  = 1
+bin_path          = "bin"
 
 [settings]
 idiomatic_version_file_enable_tools = ["java", "node", "pnpm", "rust"]
