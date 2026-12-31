@@ -24,7 +24,8 @@
                 "extensions/pi/fish-user-bash/**",
                 "extensions/pi/clarify/**",
                 "extensions/pi/tool-call-markers/**",
-                "extensions/pi/whimsical/**"
+                "extensions/pi/whimsical/**",
+                "extensions/pi/rex-grid/**"
             ]
         },
         "npm:pi-checklist",
