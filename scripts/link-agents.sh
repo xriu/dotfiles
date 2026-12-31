@@ -48,9 +48,11 @@ link_skills() {
 
     [[ "${#skills[@]}" -gt 0 ]] || { printf 'No skills found under: %s\n' "$SKILLS_SOURCE" >&2; exit 1; }
 
-    # One flat symlink per skill. Only our own links (including stale ones from
-    # other machines, matched by */home/.skills/*) are removed; any other entry
-    # belongs to another tool and stays untouched.
+    # One flat symlink per skill. Two kinds of entry are removed first: our
+    # own links, including stale ones from other machines (matched by
+    # */home/.skills/*), and dead links from other tools. A dead link points
+    # to nothing, so it must not hold a skill name. Any live entry that is not
+    # ours belongs to another tool and stays untouched.
     for dest in "${SKILLS_DESTS[@]}"; do
         if [[ -L "$dest" ]]; then
             printf 'Skills destination must be a real directory: %s\n' "$dest" >&2
@@ -60,6 +62,10 @@ link_skills() {
         while IFS= read -r -d '' entry; do
             rm "$entry"
         done < <(find "$dest" -mindepth 1 -maxdepth 1 -type l -lname '*/home/.skills/*' -print0)
+        while IFS= read -r -d '' entry; do
+            rm "$entry"
+            printf 'Removed dead link: %s\n' "$entry"
+        done < <(find "$dest" -mindepth 1 -maxdepth 1 -type l ! -exec test -e {} \; -print0)
 
         count=0
         for skill_name in "${!skills[@]}"; do
