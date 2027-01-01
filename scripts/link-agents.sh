@@ -80,6 +80,31 @@ link_skills() {
     done
 }
 
+# terminal-browser (Homebrew cask) links its own copy of the terminal-browser
+# skill into ~/.agents/skills and ~/.claude/skills on every upgrade, so the
+# skill name is taken before link_skills publishes the dotfiles copy. Record
+# the tool's own opt-out and remove its links. Run before link_skills.
+release_terminal_browser_skill() {
+    local state_dir="$HOME/.local/state/terminal-browser"
+    local dest entry target
+
+    if [[ ! -d "$state_dir" ]] && ! command -v terminal-browser >/dev/null; then
+        return
+    fi
+    mkdir -p "$state_dir"
+    printf 'no\n' > "$state_dir/skills-choice"
+
+    for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+        entry="$dest/terminal-browser"
+        [[ -L "$entry" ]] || continue
+        target="$(readlink "$entry")"
+        # Only remove the cask link, never a link from another tool.
+        [[ "$target" == */Caskroom/terminal-browser/* ]] || continue
+        rm "$entry"
+        printf 'Removed cask skill link: %s\n' "$entry"
+    done
+}
+
 link_config() {
     local name
 
@@ -108,6 +133,8 @@ link_config() {
     # Freehand. ~/.freehand/AGENTS.md is its global instructions; credentials, sessions,
     # snapshots and config.json stay local. Skills arrive through link_skills.
     link "$HOME_SRC/.agents/AGENTS.md" "$HOME/.freehand/AGENTS.md"
+
+    release_terminal_browser_skill
 }
 
 if [[ $# -eq 0 ]]; then
