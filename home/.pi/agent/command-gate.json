@@ -8,6 +8,7 @@
     "permissions": {
         "allow": [
             "aws --version",
+            "aws login*",
             "aws * describe*",
             "aws * list*",
             "aws * get*",
