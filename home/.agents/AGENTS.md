@@ -17,6 +17,7 @@
 - **Bug fixes.** Start with a failing end-to-end reproduction matching real user experience. Read the evidence (logs, state, code path) before naming a cause. Fix the root cause once in shared code, and report what you checked and what it showed.
 - **Unrelated bugs.** If you find a bug that is not related to your changes, mention it briefly in your report and open a new issue to track it. Continue your current task.
 - **Source before snippets.** Read external open-source repos from read-only clones in `~/clones` before web docs. Clone missing repos there with `--depth 1`. Ask before updating an existing clone.
+- **Fork-only PRs.** Open pull requests only against your own forks and private repos. Never open a PR to an upstream public repository.
 
 ## Design
 
