@@ -10,4 +10,4 @@ Delete current branch / worktree
 
 ## `all`: every merged branch and worktree
 
-Delete all local branches / worktree already merged into main
+Delete all local branches / worktree already merged into base branch
