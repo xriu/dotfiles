@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` when they exist. Use the tracker and Issue paths in the tracker doc. If the tracker or triage labels are missing, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
 
@@ -35,7 +35,7 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. An issue can start when a person marks it ready and all of its blockers are complete.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
@@ -59,12 +59,12 @@ Iterate until the user approves the breakdown.
 
 Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, clear `ready-for-agent` on the parent before you publish, then make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+If the source is an existing parent issue, keep it open and clear its `ready-for-agent` state before publishing sub-issues.
 
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+- **Local files:** Write one file per issue in the directory from the tracker doc. The default is `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Number the issues from `01` in dependency order. List the blocking issues in each file.
+- **Hosted tracker:** Publish one issue per slice in dependency order. Set native blocking links when the tracker supports them. Otherwise list the blocking issues in the body. Link each sub-issue to its parent when there is one.
 
-Do NOT close the parent issue. When the source is an existing issue that becomes the parent, clear `ready-for-agent` on it before publishing the sub-issues: a parent issue is an epic, and a person adds `ready-for-agent` back to start it.
+Use the configured `needs-triage` state for new issues. A person marks the issues, or the parent epic, `ready-for-agent` to start work. Start only issues whose blockers are complete.
 
 <local-ticket-template>
 
@@ -72,9 +72,9 @@ Do NOT close the parent issue. When the source is an existing issue that becomes
 
 **What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+**Blocked by:** the numbers or titles of the blocking issues, or "None".
 
-**Status:** ready-for-agent
+**Status:** the configured label for `needs-triage`
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
@@ -98,7 +98,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Blocked by
 
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
+- A reference to each blocking issue, or "None". Omit this section when the tracker already has native blocking links.
 
 </issue-template>
 
