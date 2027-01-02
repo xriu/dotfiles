@@ -4,13 +4,19 @@ Apply [`MODULES-SERVICES-AND-ADAPTERS.md`](MODULES-SERVICES-AND-ADAPTERS.md) for
 
 Treat a service as an **authority seam**: a cohesive capability whose requirements propagate through Effect context. The application capability module owns its interface, tag, and expected errors. Each concrete implementation owner keeps its construction and applicable production or reusable test Layers with that implementation.
 
+## Select the work
+
+- **Design or redesign:** Read the project rules and pinned Effect source. Name the capability and trace a public operation through each effect. Apply the service test, place the authority seam, and choose the module shape and test strategy below. When implementation is requested, update the composition roots and tests, then run the repo checks.
+- **Audit:** For a codebase, package, feature slice, or diff, follow [the service audit](EFFECT-SERVICE-AUDIT.md). Report findings without editing unless implementation is requested.
+
 ## Service test
 
 A real service owns at least one meaningful capability:
 
 - authority over persistence, credentials, external I/O, runtime resources, configuration, time, randomness, or lifecycle;
 - cohesive effect sequencing or policy reused across entrypoints;
-- state or behavior with real production and test/runtime variation.
+- state or behavior with real production and test/runtime variation;
+- a cohesive capability whose removal would spread meaningful complexity into callers.
 
 Prefer an existing Effect service such as `Clock`, `Crypto`, `Random`, `Config`, `HttpClient`, `FileSystem`, or `Path` before defining an application service.
 

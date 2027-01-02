@@ -74,7 +74,7 @@ If the user already supplied their parameters or asked you to proceed with defau
 
 ## Step 4: Execute the hunting loop
 
-Read [references/writing-and-triage.md](references/writing-and-triage.md) before authoring tests. Follow the pass discipline strictly for every target:
+Use `tear skill` from the installed CLI for model and property test templates. Read [references/writing-and-triage.md](references/writing-and-triage.md) for campaign checks and failure triage. Follow this pass order for each target:
 
 ### Top-of-pass brake check
 
@@ -137,4 +137,4 @@ Update `progress.md` and `cheatsheet.md` after every pass.
 
 - [references/capabilities.md](references/capabilities.md): complete `anomalyco/tear` feature map across all 3 layers, all 9 host/adapter types, deterministic systems, Rings 0 to 3, CLI commands, PBT environment variables, and live doc pointers.
 - [references/campaign-modes.md](references/campaign-modes.md): campaign configuration fields, defaults, iteration vs timebox vs finite stop laws, escalation ladder, stall recovery, on-disk shared state, and parallel subagent fan-out protocol.
-- [references/writing-and-triage.md](references/writing-and-triage.md): Pass-1 authoring templates, no-shadow-model rules, concurrency and scheduling gotchas, failure identity hygiene, `knownBug`/`--masks`, `w.collect`/`cover`, `--twice` debugging, `tear view`, and `tear pin`/`tear export`.
+- [references/writing-and-triage.md](references/writing-and-triage.md): no-shadow-model rules, concurrency and scheduling, failure identity, `knownBug`/`--masks`, `w.collect`/`cover`, `--twice` debugging, `tear view`, and `tear pin`/`tear export`.

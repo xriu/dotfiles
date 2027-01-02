@@ -1,6 +1,6 @@
-# Codebase audit branch
+# Effect service audit
 
-Use this branch for an entire codebase, package, feature slice, or diff.
+Use this branch for a codebase, package, feature slice, or diff. Read the project rules and pinned Effect source. Name the scope and the public operations to trace.
 
 ## 1. Build the inventory
 
@@ -51,7 +51,7 @@ Pay special attention to:
 
 ## 3. Classify each candidate
 
-Apply the service test from `SKILL.md`, then classify dependencies:
+Apply the [service test](EFFECT-SERVICES.md#service-test), then classify dependencies:
 
 - **built-in Effect capability** — yield it directly;
 - **application-owned authority** — define the narrow port beside the operation;
@@ -90,7 +90,7 @@ For each finding include:
 
 1. evidence with file/line or symbol references;
 2. why the current shape hides requirements or creates caller burden;
-3. the smallest target Effect service module shape, including `layerWithoutDependencies`, assembled `layer`, and any honest reusable test Layer;
+3. the smallest target shape, with a dependency-preserving Layer, production Layer, and reusable test Layer only where applicable;
 4. the composition-root and test impact;
 5. what should remain unchanged.
 

@@ -27,7 +27,7 @@ Exported interface methods and public class methods have explicit return types. 
 
 ## Casts, `any`, and non-null assertions
 
-Resolve uncertain values with branching, parsing, refinement, or a more precise type. Reserve `any` and `as Type` for invariants TypeScript cannot express. `as const` is ordinary and needs no justification.
+Resolve uncertain values with branching, parsing, refinement, or a more precise type. Apply Pstack's default against casts. Reserve `as Type` for validated invariants TypeScript cannot express, and reserve `any` for types that cannot express the required behavior. `as const` needs no justification.
 
 Highly generic helpers, branding internals, interop boundaries, and combinators may need a cast because TypeScript cannot express the invariant. Every non-`as const` cast includes a Rust-like safety comment:
 

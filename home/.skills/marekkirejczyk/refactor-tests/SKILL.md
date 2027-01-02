@@ -1,10 +1,12 @@
 ---
 name: refactor-tests
-description: Bring a file, class or branch's tests up to the rules for each test type, and cover every case. Run it with what to refactor, such as a file or a PR.
+description: Write, audit, prune, or refactor tests in a file, class, or branch. Keep tests that prove behavior and remove those that do not.
 disable-model-invocation: true
 ---
 
 # Refactor tests
+
+Before adding or changing a test, or when deciding whether to remove one, read [Test value](test-value.md). For an audit-only request, report candidates and their evidence without editing.
 
 Each **test type** has its own file next to this one: what the type checks, its rules, the cases it must cover, how its tests are named, and the shape of one. Find the type of each test in scope, read its file, and apply every rule in it.
 
@@ -49,13 +51,13 @@ Be aggressive: a test stays at a slow level only for what the table below says o
 
 **Remove duplicates.** A test whose every assertion a faster or same-level test already proves is removed, slowest first. Search every test that exercises the code in scope. Change and delete only tests in scope, and report an out-of-scope duplicate with the faster test that covers it.
 
-**Proof.** A test moves or goes only after the proof, one check per thing it asserted:
+**Proof.** When a test moves or an assertion has a contract worth keeping, prove that the remaining coverage can fail for that contract. Use one check per assertion:
 
-1. Name the faster test that covers it, writing that test first if it doesn't exist yet.
+1. Name the faster or same-level test that will stay. If it does not exist, write it before changing the old test.
 2. Temporarily break that behaviour in the code, and confirm a remaining test goes red.
 3. Revert the break.
 
-With no red test, the verdict is _stays_ until a faster test goes red on that break.
+With no red test for a contract worth keeping, the verdict is _stays_. If the test protects no contract, use the evidence and deletion rules in [Test value](test-value.md) instead.
 
 ## Assertions
 

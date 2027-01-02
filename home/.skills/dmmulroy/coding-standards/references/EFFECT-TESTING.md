@@ -101,7 +101,9 @@ Keep service members function-valued, including zero-argument operations, so `Ef
 
 ## Configuration
 
-For tests that provide runtime configuration or choose whether to exercise Config decoding, read [`EFFECT-CONFIGURATION.md`](EFFECT-CONFIGURATION.md#providers).
+If the test checks configuration decoding or provider wiring, provide controlled input through the [Effect provider](EFFECT-CONFIGURATION.md#providers). Use test values, not the process environment. Check the missing and malformed cases when the contract distinguishes them.
+
+If the test checks only behavior after decoding, give the owner typed options or the configured service. Leave decoding to its own tests.
 
 ## Completion check
 

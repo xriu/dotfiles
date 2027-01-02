@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Correct-by-construction TypeScript and Effect standards. Use for TypeScript engineering, Effect code, or when another skill needs the user's coding standards.
+description: Correct-by-construction TypeScript and Effect standards. Use for TypeScript engineering, Effect code, Effect service design or audit, or when another skill needs the user's coding standards.
 ---
 
 # TypeScript and Effect Coding Standards
@@ -44,7 +44,7 @@ Trace each caller-visible operation from input through every decision and effect
 
 Read every applicable reference completely before designing the change:
 
-- [`references/EFFECT.md`](references/EFFECT.md) — whenever Effect code changes; follow its branch pointers before editing.
+- [`references/EFFECT.md`](references/EFFECT.md) — for Effect code changes and Effect service design or audits; follow its branch pointers before editing.
 - [`references/EFFECT-ALCHEMY.md`](references/EFFECT-ALCHEMY.md) — when an Alchemy Worker, Durable Object, Workflow, binding-backed service, or two-phase runtime composition changes.
 - [`references/ERRORS.md`](references/ERRORS.md) — when behavior can fail or absence may be ordinary.
 - [`references/SENSITIVE-DATA-AND-OBSERVABILITY.md`](references/SENSITIVE-DATA-AND-OBSERVABILITY.md) — when behavior handles secrets, personal data, logging, tracing, metrics, or error reporting.
@@ -60,6 +60,8 @@ Read every applicable reference completely before designing the change:
 - [`references/COMMENTS-AND-JSDOC.md`](references/COMMENTS-AND-JSDOC.md) — when exported symbols, comments, JSDoc, user-facing text, or rendered errors change.
 
 **Complete when:** every changed input, output, failure, dependency, effect, state transition, external representation, and test surface maps to an owning module and an applicable reference.
+
+For an audit-only request, follow the applicable audit reference and report findings. Stop before implementation.
 
 ## 3. Design from the public types inward
 
